@@ -66,6 +66,26 @@
         .content-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* BANNER GRADIENTE ANIMADO */
+        .banner-welcome {
+            background: linear-gradient(-45deg, var(--gold), #fff, var(--blue-neon), var(--gold));
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 40px;
+            animation: gradientText 5s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         /* GALERIA AMPLIADA COM ZOOM */
         .slider { width: 600px; height: 350px; overflow: hidden; position: relative; margin: 0 auto; border-radius: 10px; border: 2px solid var(--gold); cursor: zoom-in; }
         .slide-track { display: flex; transition: 0.8s ease; width: 300%; height: 100%; }
@@ -113,8 +133,9 @@
             </nav>
 
             <div id="inicio" class="content-section active">
-                <p style="margin-top: 60px; font-size: 20px;">Bem-vindo, Gabriel.</p>
-                <p style="opacity: 0.6;">Design e Inovação</p>
+                <h1 class="banner-welcome">Bem vindos ao meu Xatspace</h1>
+                <p style="margin-top: 20px; font-size: 18px; color: var(--gold); letter-spacing: 1px;">Gabriel</p>
+                <p style="opacity: 0.6; font-size: 14px;">Design e Inovação</p>
             </div>
 
             <div id="galeria" class="content-section">
@@ -161,7 +182,6 @@
     </div>
 
     <script>
-        // PLAYLIST DO DROPBOX
         const playlist = [
             { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
             { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },
@@ -184,7 +204,6 @@
         function next() { songIdx = (songIdx + 1) % playlist.length; loadSong(); playSong(); }
         function prev() { songIdx = (songIdx - 1 + playlist.length) % playlist.length; loadSong(); playSong(); }
         
-        // AUTO-PLAY: Próxima música automática
         audio.onended = () => { next(); };
 
         function updateUI() {
@@ -198,7 +217,6 @@
             });
         }
 
-        // ESTRELAS
         const stars = document.getElementById('stars-container');
         for(let i=0; i<45; i++) {
             const s = document.createElement('div');
@@ -230,16 +248,14 @@
             m.style.display = m.style.display === 'block' ? 'none' : 'block';
         }
 
-        // ZOOM GALERIA
         function abrirZoom() {
             const modal = document.getElementById('zoom-modal');
             const img = document.getElementById('img-zoomed');
-            img.src = "https://i.imgur.com/Z8OtVir.jpeg"; // A foto que você mandou
+            img.src = "https://i.imgur.com/Z8OtVir.jpeg";
             modal.style.display = 'flex';
         }
         function fecharZoom() { document.getElementById('zoom-modal').style.display = 'none'; }
 
-        // SLIDE AUTOMÁTICO
         let slideIdx = 0;
         setInterval(() => {
             slideIdx = (slideIdx + 1) % 3;
