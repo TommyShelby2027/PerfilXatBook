@@ -3,174 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Profissional Premium</title>
+    <title>Perfil Profissional - Gabriel</title>
     <style>
-        /* CONFIGURAÇÕES GERAIS */
         :root {
             --gold: #c5a059;
             --bg-dark: #0a0e14;
             --blue-neon: #00d2ff;
+            --glass: rgba(255, 255, 255, 0.05);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
-        
-        body {
-            background: var(--bg-dark);
-            color: white;
-            overflow: hidden;
-            height: 100vh;
-        }
+        body { background: var(--bg-dark); color: white; overflow: hidden; height: 100vh; }
 
-        /* FUNDO DE ESTRELAS CADENTES */
-        #stars-container {
-            position: fixed;
-            width: 100%; height: 100%;
-            z-index: 1;
-            background: radial-gradient(circle at center, #161b29 0%, #0a0e14 100%);
-        }
+        /* ESTRELAS AO FUNDO */
+        #stars-container { position: fixed; width: 100%; height: 100%; z-index: 1; overflow: hidden; }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh); } }
 
-        .star {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            opacity: 0.6;
-            animation: fall linear infinite;
-        }
-
-        @keyframes fall {
-            to { transform: translateY(110vh) translateX(50px); opacity: 0; }
-        }
-
-        /* TELA 1: ENTRADA */
+        /* TELA DE ENTRADA */
         #landing-page {
-            position: relative;
-            z-index: 10;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 1s ease, transform 1s ease;
+            position: relative; z-index: 10; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            transition: 1s ease;
         }
 
-        .btn-entrar-central {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 3px solid var(--blue-neon);
+        .btn-entrar {
+            width: 130px; height: 130px; border-radius: 50%; border: 3px solid var(--blue-neon);
             background: radial-gradient(circle, rgba(0, 210, 255, 0.2), transparent);
-            color: white;
-            font-weight: bold;
-            font-size: 1.2rem;
-            cursor: pointer;
-            box-shadow: 0 0 30px rgba(0, 210, 255, 0.5);
-            animation: pulse 2s infinite, floatBtn 3s infinite ease-in-out;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-shadow: 0 0 10px var(--blue-neon);
+            color: white; font-weight: bold; cursor: pointer;
+            box-shadow: 0 0 20px var(--blue-neon); animation: pulse 2s infinite;
+            display: flex; align-items: center; justify-content: center;
         }
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
-            70% { box-shadow: 0 0 0 25px rgba(0, 210, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
-        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(0, 210, 255, 0); } }
 
-        @keyframes floatBtn {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        /* TELA 2: PERFIL (OCULTO INICIALMENTE) */
+        /* PÁGINA DE PERFIL */
         #profile-page {
-            position: relative;
-            z-index: 10;
-            height: 100vh;
-            display: none;
-            opacity: 0;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 1s ease;
+            position: relative; z-index: 10; height: 100vh;
+            display: none; opacity: 0; justify-content: center; align-items: center;
+            transition: 1s ease;
         }
 
-        .card-perfil {
-            width: 950px;
-            background: rgba(15, 20, 30, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 30px;
-            border-radius: 10px;
-            position: relative;
-            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        .card {
+            width: 900px; min-height: 520px; background: rgba(15, 20, 30, 0.95);
+            border: 1px solid var(--glass); border-radius: 10px; padding: 30px;
+            position: relative; box-shadow: 0 0 50px black; text-align: center;
         }
 
-        .gold-text { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
-
-        /* HEADER E NAV */
-        header { text-align: center; }
         .avatar {
-            width: 110px; height: 110px;
-            border-radius: 50%;
-            border: 2px solid var(--gold);
-            margin: 10px auto;
-            padding: 5px;
-            background: rgba(197, 160, 89, 0.1);
+            width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--gold);
+            margin: 0 auto 15px; padding: 5px; background: rgba(197, 160, 89, 0.1);
+            overflow: hidden;
         }
         .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
-        nav { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        /* MENU */
+        nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 25px; }
         .nav-btn {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--gold);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 15px;
-            cursor: pointer;
-            font-size: 12px;
-            transition: 0.3s;
-            background: linear-gradient(45deg, transparent, rgba(197, 160, 89, 0.1));
+            background: var(--glass); border: 1px solid var(--gold); color: white;
+            padding: 7px 18px; border-radius: 20px; cursor: pointer; font-size: 12px;
+            transition: 0.3s; text-transform: uppercase;
         }
-        .nav-btn:hover { background: var(--gold); color: black; box-shadow: 0 0 10px var(--gold); }
+        .nav-btn.active, .nav-btn:hover { background: var(--gold); color: black; font-weight: bold; }
 
-        /* GALERIA SLIDE ANIMADO */
-        .galeria-container {
-            text-align: center;
-            margin: 20px 0;
-            overflow: hidden;
-            width: 100%;
-        }
-        .slide-track {
-            display: flex;
-            gap: 15px;
-            transition: transform 0.8s ease-in-out;
-            justify-content: center;
-        }
-        .slide-track img {
-            width: 260px; height: 150px;
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 5px;
-            object-fit: cover;
-            filter: brightness(0.8);
-        }
+        /* SEÇÕES */
+        .content-section { display: none; min-height: 180px; animation: fadeIn 0.6s ease forwards; }
+        .content-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* FOOTER INFO */
-        .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
-        .sobre p { font-size: 12px; font-style: italic; opacity: 0.9; line-height: 1.5; }
-        .dados p { font-size: 14px; margin-bottom: 5px; }
+        /* GALERIA SLIDE CORRIGIDA */
+        .slider { width: 400px; height: 200px; overflow: hidden; position: relative; margin: 10px auto; border-radius: 10px; border: 1px solid var(--glass); }
+        .slide-track { display: flex; transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1); width: 300%; height: 100%; }
+        .slide-track img { width: 400px; height: 200px; object-fit: cover; }
 
-        /* PLAYER CHIQUE */
+        /* PLAYER */
         .player {
-            position: absolute;
-            bottom: 20px; left: 20px;
-            width: 220px;
-            background: rgba(197, 160, 89, 0.15);
-            border: 1px solid var(--gold);
-            border-radius: 8px;
-            padding: 10px;
+            position: absolute; bottom: 20px; left: 20px; width: 210px;
+            background: rgba(197, 160, 89, 0.1); border: 1px solid var(--gold);
+            border-radius: 8px; padding: 10px; text-align: left; backdrop-filter: blur(5px);
         }
-        .tag-musica { background: var(--gold); color: black; font-size: 9px; padding: 2px 5px; border-radius: 3px; width: fit-content; }
-        .musicas-lista { font-size: 10px; margin-top: 5px; list-style: none; }
-        .musicas-lista li { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid rgba(197, 160, 89, 0.2); }
+        .gold-label { color: var(--gold); font-size: 10px; border-bottom: 1px solid var(--gold); display: block; margin-bottom: 5px; }
+        .musica-item { font-size: 10px; display: flex; justify-content: space-between; padding: 3px 0; }
+        .playing { color: var(--gold); text-shadow: 0 0 5px var(--gold); }
 
     </style>
 </head>
@@ -179,42 +93,49 @@
     <div id="stars-container"></div>
 
     <div id="landing-page">
-        <button class="btn-entrar-central" onclick="ativarPerfil()">ENTRAR</button>
+        <button class="btn-entrar" onclick="abrirPerfil()">ENTRAR</button>
     </div>
 
     <div id="profile-page">
-        <div class="card-perfil">
-            <header>
-                <h1 class="gold-text">Perfil Profissional</h1>
-                <div class="avatar">
-                    <img src="https://via.placeholder.com/150" alt="Gabriel">
-                </div>
-                <nav>
-                    <button class="nav-btn">INÍCIO</button>
-                    <button class="nav-btn">GALERIA</button>
-                    <button class="nav-btn">SOBRE MIM</button>
-                    <button class="nav-btn">PERFIL</button>
-                    <button class="nav-btn">MÚSICA</button>
-                </nav>
-            </header>
+        <div class="card">
+            <h2 style="color:var(--gold); letter-spacing: 3px; margin-bottom: 10px; font-size: 20px;">PERFIL PROFISSIONAL</h2>
+            
+            <div class="avatar">
+                <img src="https://i.imgur.com/Z8OtVir.jpeg" alt="Avatar Gabriel">
+            </div>
 
-            <div class="galeria-container">
-                <h3 class="gold-text" style="font-size: 14px; margin-bottom: 10px;">Galeria Slide</h3>
-                <div class="slide-track" id="track">
-                    <img src="https://via.placeholder.com/300x200/111" alt="Foto 1">
-                    <img src="https://via.placeholder.com/300x200/222" alt="Foto 2">
-                    <img src="https://via.placeholder.com/300x200/333" alt="Foto 3">
+            <nav>
+                <button class="nav-btn active" onclick="tab('inicio', this)">Início</button>
+                <button class="nav-btn" onclick="tab('galeria', this)">Galeria</button>
+                <button class="nav-btn" onclick="tab('sobre', this)">Sobre Mim</button>
+                <button class="nav-btn" onclick="tab('perfil', this)">Perfil</button>
+            </nav>
+
+            <div id="inicio" class="content-section active">
+                <p style="margin-top: 40px;">Bem-vindo ao espaço digital de Gabriel.</p>
+                <p style="margin-top: 10px; font-size: 13px; opacity: 0.7;">Design e Desenvolvimento Front-end de alta performance.</p>
+            </div>
+
+            <div id="galeria" class="content-section">
+                <div class="slider">
+                    <div class="slide-track" id="track">
+                        <img src="https://i.imgur.com/Z8OtVir.jpeg" alt="Slide 1">
+                        <img src="https://i.imgur.com/Z8OtVir.jpeg" alt="Slide 2" style="filter: brightness(0.6);">
+                        <img src="https://i.imgur.com/Z8OtVir.jpeg" alt="Slide 3" style="filter: sepia(0.5);">
+                    </div>
+                </div>
+                <p style="font-size: 11px; color: var(--gold); margin-top: 5px;">Slide Automático</p>
+            </div>
+
+            <div id="sobre" class="content-section">
+                <div style="margin-top: 30px; padding: 0 50px;">
+                    <p style="font-style: italic; font-size: 13px; line-height: 1.6;">"BUSCANDO CRESCIMENTO, CONHECIMENTO E IMPACTO POSITIVO. CADA DESAFIO É UMA OPORTUNIDADE DE APRENDIZADO."</p>
+                    <p style="margin-top: 15px; font-weight: bold; font-size: 12px; color: var(--gold);">TRABALHO ÁRDUO E PROPÓSITO DEFINEM MINHA JORNADA.</p>
                 </div>
             </div>
 
-            <div class="footer-grid">
-                <div class="sobre">
-                    <h3 class="gold-text">Sobre Mim</h3>
-                    <p>"Buscando crescimento, conhecimento e impacto positivo. Cada desafio é uma oportunidade de aprendizado."</p>
-                    <p style="margin-top: 10px; font-weight: bold;">SIGNIFICADO, PROPÓSITO E TRABALHO ÁRDUO DEFINEM MINHA JORNADA.</p>
-                </div>
-                <div class="dados">
-                    <h3 class="gold-text">Perfil</h3>
+            <div id="perfil" class="content-section">
+                <div style="margin-top: 40px; display: inline-block; text-align: left; border-left: 2px solid var(--gold); padding-left: 20px;">
                     <p><strong>IDADE:</strong> 21 Anos</p>
                     <p><strong>SIGNO:</strong> Peixes ♓</p>
                     <p><strong>PAÍS:</strong> Brasil 🇧🇷</p>
@@ -222,55 +143,54 @@
             </div>
 
             <div class="player">
-                <div class="tag-musica">MÚSICA</div>
-                <ul class="musicas-lista">
-                    <li><span>1. Nuvens Passageiras</span> <span>3:45</span></li>
-                    <li><span>2. Alma em Movimento</span> <span>4:12</span></li>
-                    <li><span>3. Ritmo do Mar</span> <span>2:58</span></li>
-                </ul>
+                <span class="gold-label">MÚSICA</span>
+                <div class="musica-item playing"><span>1. Nuvens Passageiras</span> <span>3:45</span></div>
+                <div class="musica-item"><span>2. Alma em Movimento</span> <span>4:12</span></div>
+                <div class="musica-item"><span>3. Ritmo do Mar</span> <span>2:58</span></div>
             </div>
         </div>
     </div>
 
     <script>
-        // GERAR ESTRELAS
-        const container = document.getElementById('stars-container');
-        for (let i = 0; i < 60; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
+        // ESTRELAS
+        const stars = document.getElementById('stars-container');
+        for (let i = 0; i < 50; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
             const size = Math.random() * 3 + 'px';
-            star.style.width = size;
-            star.style.height = size;
-            star.style.left = Math.random() * 100 + 'vw';
-            star.style.top = '-' + Math.random() * 100 + 'vh';
-            star.style.animationDuration = Math.random() * 3 + 2 + 's';
-            star.style.animationDelay = Math.random() * 5 + 's';
-            container.appendChild(star);
+            s.style.width = size; s.style.height = size;
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = '-' + Math.random() * 20 + 'vh';
+            s.style.animationDuration = Math.random() * 3 + 2 + 's';
+            s.style.animationDelay = Math.random() * 5 + 's';
+            stars.appendChild(s);
         }
 
-        // TRANSIÇÃO DE PÁGINA
-        function ativarPerfil() {
-            const landing = document.getElementById('landing-page');
-            const profile = document.getElementById('profile-page');
-            
-            landing.style.opacity = '0';
-            landing.style.transform = 'scale(1.2)';
-            
+        // FUNÇÃO ABRIR
+        function abrirPerfil() {
+            document.getElementById('landing-page').style.opacity = '0';
             setTimeout(() => {
-                landing.style.display = 'none';
-                profile.style.display = 'flex';
-                setTimeout(() => { profile.style.opacity = '1'; }, 50);
-            }, 1000);
+                document.getElementById('landing-page').style.display = 'none';
+                const p = document.getElementById('profile-page');
+                p.style.display = 'flex';
+                setTimeout(() => p.style.opacity = '1', 50);
+            }, 800);
+        }
+
+        // ABAS
+        function tab(id, btn) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
         }
 
         // SLIDE AUTOMÁTICO
-        let index = 0;
-        const track = document.getElementById('track');
+        let idx = 0;
         setInterval(() => {
-            index++;
-            if (index > 2) index = 0;
-            // Efeito de balanço suave no slide
-            track.style.transform = `translateX(${-index * 20}px)`; 
+            idx = (idx + 1) % 3;
+            const track = document.getElementById('track');
+            if(track) track.style.transform = `translateX(-${idx * 400}px)`;
         }, 3000);
     </script>
 </body>
