@@ -3,264 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Profissional - Gabriel</title>
+    <title>Perfil Profissional - Estilo Premium</title>
     <style>
-        /* Reset e Base */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
-        body {
-            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1a 100%);
-            color: white;
-            overflow-x: hidden;
-            height: 100vh;
+        :root {
+            --gold: #c5a059;
+            --bg-dark: #0a0e14;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
         }
 
-        /* Efeito de Estrelas */
-        #stars-container {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at top right, rgba(197, 160, 89, 0.1), transparent),
+                url('https://www.transparenttextures.com/patterns/stardust.png');
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
             overflow: hidden;
         }
 
-        .star {
-            position: absolute;
-            background: white;
+        /* Container Principal */
+        .container {
+            width: 1000px;
+            height: 560px;
+            background: linear-gradient(to bottom, rgba(20, 25, 35, 0.8), rgba(10, 14, 20, 0.9));
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            padding: 20px;
+            border: 1px solid var(--border-glass);
+        }
+
+        /* Header e Avatar */
+        header { text-align: center; margin-bottom: 20px; }
+        .title { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: 24px; margin-bottom: 15px; }
+        
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
             border-radius: 50%;
-            opacity: 0.5;
-            animation: fall linear infinite;
+            border: 2px solid var(--gold);
+            padding: 5px;
+            background: rgba(197, 160, 89, 0.15);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+        }
+        .avatar-container img {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
         }
 
-        @keyframes fall {
-            to { transform: translateY(100vh); }
-        }
-
-        /* Tela de Entrada (Landing) */
-        #landing-page {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .btn-entrar {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+        /* Navegação */
+        nav { display: flex; justify-content: center; gap: 10px; margin: 15px 0; }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-glass);
             color: white;
-            font-size: 1.2rem;
+            padding: 6px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .nav-btn:hover, .nav-btn.active { background: white; color: black; box-shadow: 0 0 10px white; }
+
+        /* Galeria Slide */
+        .galeria-section { text-align: center; margin-top: 10px; }
+        .galeria-title { color: var(--gold); font-size: 18px; margin-bottom: 10px; }
+        .slider-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .slide-img {
+            width: 250px;
+            height: 160px;
+            border: 1px solid var(--border-glass);
+            border-radius: 5px;
+            object-fit: cover;
+        }
+        .arrow { color: var(--gold); font-size: 30px; cursor: pointer; }
+
+        /* Rodapé com Informações */
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding: 0 40px;
+        }
+
+        .sobre-mim { width: 50%; text-align: center; }
+        .sobre-mim h3 { color: var(--gold); font-size: 18px; margin-bottom: 8px; }
+        .sobre-mim p { font-size: 12px; line-height: 1.6; font-style: italic; opacity: 0.8; }
+
+        .perfil-dados { width: 25%; font-size: 14px; }
+        .perfil-dados h3 { color: var(--gold); margin-bottom: 10px; }
+        .perfil-dados p { margin-bottom: 5px; }
+
+        /* Player de Música */
+        .music-player {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 220px;
+            background: rgba(197, 160, 89, 0.15);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            backdrop-filter: blur(5px);
+        }
+        .music-title { background: var(--gold); color: black; font-size: 10px; width: fit-content; padding: 2px 8px; border-radius: 5px; margin-bottom: 8px; }
+        .playlist { font-size: 10px; list-style: none; }
+        .playlist li { display: flex; justify-content: space-between; margin-bottom: 3px; }
+
+        /* Botão Entrar */
+        .btn-entrar-container {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+        .btn-entrar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid #00d2ff;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.2), transparent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
-            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
             animation: pulse 2s infinite;
         }
 
-        .btn-entrar:hover { transform: scale(1.1); box-shadow: 0 0 40px #00d2ff; }
-
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
-            70% { box-shadow: 0 0 0 20px rgba(0, 210, 255, 0); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 210, 255, 0); }
             100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
-        }
-
-        /* Container Principal (Oculto inicialmente) */
-        #main-content {
-            display: none;
-            opacity: 0;
-            padding: 20px;
-            max-width: 900px;
-            margin: 0 auto;
-            transition: opacity 1s ease;
-        }
-
-        /* Vidro (Glassmorphism) */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        /* Menu de Navegação */
-        nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
-
-        .nav-btn {
-            padding: 10px 20px;
-            border-radius: 25px;
-            border: 1px solid #00d2ff;
-            background: transparent;
-            color: #00d2ff;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .nav-btn:hover, .nav-btn.active {
-            background: #00d2ff;
-            color: #1a1a2e;
-            box-shadow: 0 0 15px #00d2ff;
-        }
-
-        /* Seções */
-        .section { display: none; animation: fadeIn 0.5s ease; }
-        .section.active { display: block; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Slide Galeria */
-        .slider { width: 100%; height: 300px; overflow: hidden; border-radius: 15px; position: relative; }
-        .slides { display: flex; transition: 0.5s; width: 300%; height: 100%; }
-        .slide { width: 33.33%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: rgba(0,0,0,0.3); }
-        .slide img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* Estilo Botão Flutuante */
-        .fab {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, #ff00cc, #3333ff);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            animation: float 3s infinite ease-in-out;
-        }
-
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-
-        /* Player de Música */
-        #music-player {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            background: rgba(0,0,0,0.5);
-            border-radius: 10px;
         }
 
     </style>
 </head>
 <body>
 
-    <div id="stars-container"></div>
-
-    <div id="landing-page">
-        <button class="btn-entrar" onclick="entrarNoPerfil()">ENTRAR</button>
-    </div>
-
-    <div id="main-content">
-        <div class="glass-card">
+    <div class="container">
+        <header>
+            <h1 class="title">Perfil Profissional</h1>
+            <div class="avatar-container">
+                <img src="https://via.placeholder.com/150" alt="Avatar">
+            </div>
             <nav>
-                <button class="nav-btn active" onclick="showSection('inicio', this)">Início</button>
-                <button class="nav-btn" onclick="showSection('galeria', this)">Galeria</button>
-                <button class="nav-btn" onclick="showSection('sobre', this)">Sobre Mim</button>
-                <button class="nav-btn" onclick="showSection('perfil', this)">Perfil</button>
-                <button class="nav-btn" onclick="toggleMusic()">Música</button>
+                <button class="nav-btn active">Início</button>
+                <button class="nav-btn">Galeria</button>
+                <button class="nav-btn">Sobre Mim</button>
+                <button class="nav-btn">Perfil</button>
+                <button class="nav-btn">Música</button>
             </nav>
+        </header>
 
-            <div id="inicio" class="section active">
-                <h2>Bem-vindo ao Perfil Profissional</h2>
-                <p style="margin-top: 15px;">Design Moderno e Desenvolvimento Front-End</p>
+        <section class="galeria-section">
+            <h2 class="galeria-title">GALERIA SLIDE</h2>
+            <div class="slider-wrapper">
+                <span class="arrow">‹</span>
+                <img src="https://via.placeholder.com/250x160" class="slide-img">
+                <img src="https://via.placeholder.com/250x160" class="slide-img">
+                <img src="https://via.placeholder.com/250x160" class="slide-img">
+                <span class="arrow">›</span>
+            </div>
+        </section>
+
+        <section class="footer-info">
+            <div class="sobre-mim">
+                <h3>SOBRE MIM</h3>
+                <p>"BUSCANDO CRESCIMENTO, CONHECIMENTO E IMPACTO POSITIVO. CADA DESAFIO É UMA OPORTUNIDADE DE APRENDIZADO."</p>
+                <p style="margin-top:10px; font-weight: bold;">SIGNIFICADO, PROPÓSITO E TRABALHO ÁRDUO DEFINEM MINHA JORNADA.</p>
             </div>
 
-            <div id="galeria" class="section">
-                <div class="slider">
-                    <div class="slides" id="slide-track">
-                        <div class="slide"><img src="https://via.placeholder.com/800x400/00d2ff/ffffff?text=Sua+Foto+1" alt="Foto 1"></div>
-                        <div class="slide"><img src="https://via.placeholder.com/800x400/3a7bd5/ffffff?text=Sua+Foto+2" alt="Foto 2"></div>
-                        <div class="slide"><img src="https://via.placeholder.com/800x400/000000/ffffff?text=Sua+Foto+3" alt="Foto 3"></div>
-                    </div>
-                </div>
+            <div class="perfil-dados">
+                <h3>PERFIL</h3>
+                <p><strong>IDADE:</strong> 21 Anos</p>
+                <p><strong>SIGNO:</strong> Peixes ♓</p>
+                <p><strong>PAÍS:</strong> Brasil 🇧🇷</p>
             </div>
+        </section>
 
-            <div id="sobre" class="section">
-                <p><i>"Buscando crescimento, conhecimento e impacto positivo. Cada desafio é uma oportunidade de aprendizado."</i></p>
-            </div>
+        <div class="music-player">
+            <div class="music-title">MÚSICA</div>
+            <ul class="playlist">
+                <li><span>1. Nuvens Passageiras</span> <span>3:45</span></li>
+                <li><span>2. Alma em Movimento</span> <span>4:12</span></li>
+                <li><span>3. Ritmo do Mar</span> <span>2:58</span></li>
+            </ul>
+        </div>
 
-            <div id="perfil" class="section">
-                <div style="text-align: left; display: inline-block;">
-                    <p><strong>Idade:</strong> 21 anos</p>
-                    <p><strong>Signo:</strong> Peixes ♓</p>
-                    <p><strong>País:</strong> Brasil 🇧🇷</p>
-                </div>
-            </div>
-
-            <div id="music-player">
-                <h4>Tocando Agora</h4>
-                <p style="font-size: 0.8rem; color: #00d2ff;">Sua Playlist Favorita</p>
-                <div style="margin-top: 10px;">
-                    <button class="nav-btn">◀</button>
-                    <button class="nav-btn">play/pause</button>
-                    <button class="nav-btn">▶</button>
-                </div>
-            </div>
+        <div class="btn-entrar-container">
+            <button class="btn-entrar">ENTRAR</button>
         </div>
     </div>
 
-    <div class="fab">★</div>
-
-    <script>
-        // Gerador de Estrelas
-        const container = document.getElementById('stars-container');
-        for (let i = 0; i < 50; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            const size = Math.random() * 3 + 'px';
-            star.style.width = size;
-            star.style.height = size;
-            star.style.left = Math.random() * 100 + 'vw';
-            star.style.top = '-' + Math.random() * 100 + 'vh';
-            star.style.animationDuration = Math.random() * 3 + 2 + 's';
-            star.style.animationDelay = Math.random() * 5 + 's';
-            container.appendChild(star);
-        }
-
-        // Função para Entrar
-        function entrarNoPerfil() {
-            const landing = document.getElementById('landing-page');
-            const main = document.getElementById('main-content');
-            
-            landing.style.opacity = '0';
-            landing.style.transform = 'scale(0.9)';
-            
-            setTimeout(() => {
-                landing.style.display = 'none';
-                main.style.display = 'block';
-                setTimeout(() => { main.style.opacity = '1'; }, 50);
-            }, 800);
-        }
-
-        // Navegação entre seções
-        function showSection(id, btn) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            
-            document.getElementById(id).classList.add('active');
-            btn.classList.add('active');
-        }
-
-        // Toggle Player de Música
-        function toggleMusic() {
-            const player = document.getElementById('music-player');
-            player.style.display = player.style.display === 'block' ? 'none' : 'block';
-        }
-
-        // Auto-Slide Galeria
-        let currentSlide = 0;
-        setInterval(() => {
-            currentSlide = (currentSlide + 1) % 3;
-            document.getElementById('slide-track').style.transform = `translateX(-${currentSlide * 33.33}%)`;
-        }, 3000);
-    </script>
 </body>
 </html>
