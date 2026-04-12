@@ -3,51 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Profissional - Portfolio</title>
+    <title>Perfil Profissional Eliza Vance - All-in-One</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        /* CONFIGURAÇÕES GERAIS E CORES NEON */
         :root {
             --primary-neon: #00d2ff;
             --secondary-neon: #9d50bb;
-            --bg-body: #0a0c10;
+            --bg-dark: #0a0c10;
             --glass: rgba(255, 255, 255, 0.03);
             --glass-border: rgba(255, 255, 255, 0.1);
             --text-main: #e0e0e0;
         }
 
         body {
-            background-color: var(--bg-body);
+            background-color: var(--bg-dark);
             color: var(--text-main);
-            font-family: 'Inter', 'Segoe UI', sans-serif;
+            font-family: 'Segoe UI', 'Roboto', 'Inter', sans-serif;
             margin: 0;
             padding: 20px;
             display: flex;
             justify-content: center;
         }
 
-        .main-wrapper {
-            max-width: 1200px;
+        /* ESTRUTURA PRINCIPAL (GLASS PANEL) */
+        .container {
+            max-width: 1100px;
             width: 100%;
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
+            grid-template-columns: 1fr 1fr;
             gap: 25px;
-            background: linear-gradient(145deg, #161a20 0%, #08090a 100%);
-            border-radius: 24px;
+            background: linear-gradient(135deg, #161a20 0%, #08090a 100%);
+            border-radius: 20px;
             padding: 30px;
             border: 1px solid var(--glass-border);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
-        /* Seção Esquerda */
-        .hero-section {
+        /* LADO ESQUERDO: CABEÇALHO E MÚSICA */
+        .header-profile {
             position: relative;
         }
 
         .banner-container {
-            position: relative;
             width: 100%;
-            height: 350px;
-            border-radius: 20px;
+            height: 250px;
+            border-radius: 15px;
             overflow: hidden;
             border: 1px solid var(--glass-border);
         }
@@ -60,43 +61,43 @@
 
         .profile-avatar {
             position: absolute;
-            bottom: 20px;
-            right: 40px;
-            width: 160px;
-            height: 160px;
+            bottom: -40px;
+            left: 30px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
-            border: 5px solid var(--bg-body);
-            box-shadow: 0 0 25px rgba(0,0,0,0.5), 0 0 10px var(--primary-neon);
+            border: 4px solid var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
             object-fit: cover;
         }
 
-        .user-intro {
-            margin-top: 20px;
-            padding: 0 10px;
+        .info {
+            margin-top: 60px;
+            padding-left: 10px;
         }
 
-        .user-intro h1 {
-            font-size: 3rem;
+        .info h1 {
+            font-size: 2.8rem;
             margin: 0;
-            font-style: italic;
             font-weight: 800;
+            font-style: italic;
             letter-spacing: -1px;
         }
 
-        .user-intro p {
+        .info p {
             color: #888;
-            font-size: 1.1rem;
+            font-size: 1rem;
             margin: 5px 0 20px 0;
         }
 
-        /* Painéis de Vidro (Glass Panels) */
-        .glass-card {
+        /* PAINÉIS DE VIDRO (GLASS PANELS) */
+        .glass-panel {
             background: var(--glass);
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 25px;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
         }
 
         .section-title {
@@ -106,10 +107,10 @@
             margin-bottom: 20px;
             color: var(--primary-neon);
             border-left: 3px solid var(--primary-neon);
-            padding-left: 12px;
+            padding-left: 10px;
         }
 
-        /* Player de Música */
+        /* PLAYER DE MÚSICA */
         .player-row {
             display: flex;
             align-items: center;
@@ -117,18 +118,25 @@
             margin-bottom: 20px;
         }
 
-        .progress-container {
+        .player-controls i {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .player-controls i:hover { color: var(--primary-neon); }
+
+        .progress-bar {
             flex: 1;
             height: 4px;
             background: #222;
             border-radius: 2px;
-            position: relative;
+            overflow: hidden;
         }
 
-        .progress-fill {
-            width: 40%;
+        .progress {
+            width: 45%;
             height: 100%;
-            background: linear-gradient(90deg, var(--primary-neon), var(--secondary-neon));
+            background: var(--primary-neon);
             box-shadow: 0 0 10px var(--primary-neon);
         }
 
@@ -136,159 +144,179 @@
         .track {
             display: flex;
             justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            font-size: 0.95rem;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 0.9rem;
         }
 
-        /* Seção Direita */
+        /* BOTÕES ESTILIZADOS */
+        .btn {
+            background: transparent;
+            border: 1px solid var(--primary-neon);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-neon);
+            color: black;
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        .btn-purple { border-color: var(--secondary-neon); }
+        .btn-purple:hover { background: var(--secondary-neon); }
+
+        /* LADO DIREITO: GALERIA E LOJA */
         .photo-gallery {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
         }
 
-        .gallery-img {
+        .gallery-item {
             width: 100%;
-            height: 180px;
+            height: 160px;
             object-fit: cover;
-            border-radius: 12px;
+            border-radius: 10px;
             border: 1px solid var(--glass-border);
             transition: 0.4s;
         }
 
-        .gallery-img:hover {
+        .gallery-item:hover {
             transform: translateY(-5px);
             border-color: var(--primary-neon);
         }
 
-        .gallery-img.tall {
+        .gallery-item.tall {
             grid-row: span 2;
             height: 100%;
         }
 
-        /* Loja / Eventos */
-        .btn-action {
-            background: transparent;
-            border: 1px solid var(--primary-neon);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            transition: 0.3s;
-        }
-
-        .btn-action:hover {
-            background: var(--primary-neon);
-            color: black;
-            box-shadow: 0 0 15px var(--primary-neon);
-        }
-
         .bio-text {
-            font-size: 0.9rem;
-            line-height: 1.7;
+            font-size: 0.85rem;
+            line-height: 1.6;
             color: #aaa;
         }
 
-        @media (max-width: 900px) {
-            .main-wrapper { grid-template-columns: 1fr; }
+        @media (max-width: 800px) {
+            .container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="main-wrapper">
-        <div class="hero-section">
-            <div class="banner-container">
-                <img src="image_228a03.jpg" alt="Capa" class="banner-img">
-                <img src="image_228a20.jpg" alt="Avatar" class="profile-avatar">
+    <div class="container">
+        <div class="left-col">
+            <div class="header-profile">
+                <div class="banner-container">
+                    <img src="https://i.imgur.com/0h6IQIZ.jpeg" alt="Banner" class="banner-img">
+                </div>
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" alt="Eliza Vance" class="profile-avatar">
             </div>
 
-            <div class="user-intro">
+            <div class="info">
                 <h1>ELIZA VANCE</h1>
                 <p>Artist. Producer. Dreamer. Based in London.</p>
-                <button class="btn-action" style="margin-right: 10px;">FOLLOW</button>
+                <button class="btn">FOLLOW</button>
             </div>
 
-            <div class="glass-card">
+            <div class="glass-panel">
                 <div class="section-title">Music Player</div>
                 <div class="player-row">
-                    <i class="fas fa-play-circle fa-2x" style="color: var(--primary-neon);"></i>
-                    <div class="progress-container">
-                        <div class="progress-fill"></div>
+                    <div class="player-controls">
+                        <i class="fas fa-play-circle fa-2x" id="playBtn"></i>
                     </div>
-                    <span style="font-size: 0.8rem;">01:45 / 03:45</span>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <i class="fas fa-volume-up"></i>
                 </div>
                 <div class="track-list">
                     <div class="track"><span>1. Echoes of You</span> <span>3:45</span></div>
                     <div class="track"><span>2. Stardust Drive</span> <span>4:12</span></div>
                     <div class="track"><span>3. Midnight Sun</span> <span>2:58</span></div>
                 </div>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button class="btn btn-purple">LISTEN ON SPOTIFY</button>
+                    <button class="btn">APPLE MUSIC</button>
+                </div>
             </div>
 
-            <div class="glass-card">
+            <div class="glass-panel">
                 <div class="section-title">Latest Release</div>
-                <div style="display: flex; gap: 20px; align-items: center;">
-                    <img src="image_228a03.jpg" style="width: 80px; height: 80px; border-radius: 10px;">
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <img src="https://i.imgur.com/0h6IQIZ.jpeg" style="width: 80px; height: 80px; border-radius: 10px;">
                     <div>
-                        <h4 style="margin: 0;">STARDUST DRIVE</h4>
+                        <h4 style="margin: 0; font-size: 1.1rem;">STARDUST DRIVE</h4>
                         <p style="margin: 5px 0; font-size: 0.8rem; color: #888;">EP • 2026</p>
-                        <button class="btn-action" style="padding: 5px 15px;">BUY / STREAM</button>
+                        <button class="btn" style="padding: 5px 15px;">BUY / STREAM</button>
                     </div>
                 </div>
             </div>
 
-            <div class="glass-card">
+            <div class="glass-panel">
                 <div class="section-title">Biography</div>
                 <p class="bio-text">
-                    Eliza Vance has built her story as an independent electronic artist, inspired by the deep connection between technology and human emotion. Her work explores futuristic soundscapes and visual storytelling.
+                    Eliza Vance is an independent electronic artist, known for blending atmospheric soundscapes with ethereal vocals. After multiple successful EPs, she is currently developing her first full studio album.
                 </p>
-                <button class="btn-action" style="width: 100%;">CONTACT</button>
+                <button class="btn" style="width: 100%;">CONTACT ME</button>
             </div>
         </div>
 
-        <div class="side-section">
+        <div class="right-col">
             <div class="section-title">Photo Gallery</div>
             <div class="photo-gallery">
-                <img src="image_228a20.jpg" class="gallery-img tall" alt="Foto 1">
-                <img src="image_228a03.jpg" class="gallery-img" alt="Foto 2">
-                <img src="image_228a20.jpg" class="gallery-img" alt="Foto 3">
-                <img src="image_228a03.jpg" class="gallery-img" alt="Foto 4">
-                <img src="image_228a20.jpg" class="gallery-img" alt="Foto 5">
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item tall" alt="Foto 1">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gallery-item" alt="Foto 2">
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item" alt="Foto 3">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gallery-item" alt="Foto 4">
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item" alt="Foto 5">
             </div>
 
-            <div class="glass-card" style="margin-top: 25px;">
+            <div class="glass-panel" style="margin-top: 25px;">
                 <div class="section-title">Concerts & Events</div>
                 <div class="track-list">
-                    <div class="track"><span>London - Oct 11</span> <button class="btn-action" style="font-size: 0.6rem;">TICKETS</button></div>
-                    <div class="track"><span>Paris - Sep 23</span> <button class="btn-action" style="font-size: 0.6rem;">TICKETS</button></div>
+                    <div class="track"><span>London - Nov 12</span> <button class="btn" style="padding: 5px 10px; font-size: 0.7rem;">TICKETS</button></div>
+                    <div class="track"><span>Paris - Nov 20</span> <button class="btn" style="padding: 5px 10px; font-size: 0.7rem;">TICKETS</button></div>
+                    <div class="track"><span>Berlin - Dec 05</span> <button class="btn" style="padding: 5px 10px; font-size: 0.7rem;">TICKETS</button></div>
                 </div>
             </div>
 
-            <div class="glass-card">
+            <div class="glass-panel">
                 <div class="section-title">Merch Store</div>
                 <div style="display: flex; gap: 10px;">
-                    <img src="image_228a03.jpg" style="width: 50%; border-radius: 10px; border: 1px solid var(--glass-border);">
-                    <img src="image_228a20.jpg" style="width: 50%; border-radius: 10px; border: 1px solid var(--glass-border);">
+                    <img src="https://i.imgur.com/0h6IQIZ.jpeg" style="width: 50%; border-radius: 10px; border: 1px solid var(--glass-border);">
+                    <img src="https://i.imgur.com/YDKnxJi.jpeg" style="width: 50%; border-radius: 10px; border: 1px solid var(--glass-border);">
                 </div>
-                <button class="btn-action" style="width: 100%; margin-top: 15px;">SHOP NOW</button>
+                <button class="btn" style="width: 100%; margin-top: 15px;">SHOP NOW</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Proteção básica que você gosta
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        
-        // Simulação de clique no player
-        const playIcon = document.querySelector('.fa-play-circle');
-        playIcon.addEventListener('click', function() {
-            this.classList.toggle('fa-pause-circle');
-            this.classList.toggle('fa-play-circle');
-            this.style.color = this.classList.contains('fa-pause-circle') ? '#9d50bb' : '#00d2ff';
+        // Efeito simples de play/pause no player
+        const playBtn = document.getElementById('playBtn');
+        let isPlaying = false;
+
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if(isPlaying) {
+                playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
+                playBtn.style.color = '#9d50bb'; // Muda para Roxo ao tocar
+            } else {
+                playBtn.classList.replace('fa-pause-circle', 'fa-play-circle');
+                playBtn.style.color = '#fff'; // Volta para branco ao pausar
+            }
         });
+
+        // Bloqueio de clique direito para proteção (opcional, comum em perfis artísticos)
+        document.addEventListener('contextmenu', event => event.preventDefault());
     </script>
 </body>
 </html>
