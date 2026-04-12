@@ -3,296 +3,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hologram Profile - Aurora Luna</title>
+    <title>Perfil Profissional - Glassmorphism</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --glow: rgba(0, 255, 255, 0.5);
+            --primary: #00d2ff;
+            --secondary: #9d50bb;
+            --bg-dark: #0f0f0f;
             --glass: rgba(255, 255, 255, 0.05);
-            --text: #b2fefa;
-            --transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* TRAVAS DE SEGURANÇA RIGOROSAS */
-        * {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-user-drag: none;
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
         body {
-            background: #03070a;
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            overflow: hidden;
-            perspective: 1200px;
+            padding: 20px;
         }
 
-        .bg-glow {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url('https://i.imgur.com/4kRbv63.gif');
-            background-size: cover; background-position: center; background-repeat: no-repeat;
-            z-index: -2;
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
         }
 
-        .hologram-frame {
-            width: 950px; height: 600px;
-            background: var(--glass); backdrop-filter: blur(25px);
-            border-radius: 30px; border: 1px solid rgba(0, 255, 255, 0.2);
-            position: relative; transform-style: preserve-3d;
-            box-shadow: 0 0 50px rgba(0, 210, 255, 0.1);
-            padding: 40px; box-sizing: border-box; display: flex; overflow: hidden;
+        /* Lado Esquerdo */
+        .header-profile {
+            position: relative;
+            margin-bottom: 40px;
         }
 
-        .view {
-            position: absolute; top: 40px; left: 40px; right: 40px; bottom: 40px;
-            transition: var(--transition); display: flex; gap: 30px;
+        .banner-top {
+            width: 100%;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 1px solid var(--glass-border);
         }
 
-        .hidden { opacity: 0; transform: scale(0.9) translateZ(-100px); pointer-events: none; }
-        .active { opacity: 1; transform: scale(1) translateZ(0); pointer-events: auto; }
-
-        /* BANNER HOME */
-        #xatspace-welcome {
-            font-size: 2.2rem; color: var(--text); text-transform: uppercase;
-            letter-spacing: 4px; margin-top: 40px; border-right: 4px solid var(--glow);
-            text-shadow: 0 0 15px var(--glow); white-space: nowrap; overflow: hidden;
-            display: inline-block; animation: blink-caret 0.8s step-end infinite;
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            position: absolute;
+            bottom: -30px;
+            left: 30px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
         }
 
-        /* ESTILO DO PENSAMENTO */
-        .thought-section {
+        .info {
+            margin-top: 50px;
+            padding-left: 10px;
+        }
+
+        .info h1 { font-size: 2.5rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .info p { color: #aaa; margin: 5px 0; }
+
+        /* Music Player */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
             margin-top: 25px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(0, 255, 255, 0.1);
         }
-        .thought-label {
-            font-size: 0.8rem;
-            color: var(--text);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 8px;
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 5px;
+            background: #333;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 45%;
+            height: 100%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .track-list {
+            list-style: none;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+
+        .track-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* Lado Direito - Galeria */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            transition: transform 0.3s;
+            border: 1px solid var(--glass-border);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            height: 150px;
+        }
+
+        /* Botões Estilizados */
+        .btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
             font-weight: bold;
         }
-        #thought-text {
-            color: #88c9cc;
-            font-size: 0.85rem;
-            line-height: 1.6;
-            font-style: italic;
-            min-height: 60px;
+
+        .btn:hover {
+            background: var(--primary);
+            color: #000;
         }
 
-        @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: var(--glow); } }
+        .btn-purple { border-color: var(--secondary); }
+        .btn-purple:hover { background: var(--secondary); }
 
-        /* GALERIA */
-        .gallery-container { flex: 0.8; border-left: 1px solid rgba(0,255,255,0.1); padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
-        .gallery-item { height: 85px; border-radius: 10px; overflow: hidden; border: 1px solid var(--glass); cursor: pointer; transition: 0.4s; }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.4s; }
-        .gallery-item:hover { border-color: var(--text); box-shadow: 0 0 15px var(--glow); transform: translateX(-5px); }
-        .gallery-item:hover img { opacity: 1; transform: scale(1.1); }
-
-        .holo-player {
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
-            border-radius: 15px; padding: 15px; margin-top: 15px;
-        }
-        .volume-ctrl { width: 80px; accent-color: var(--text); cursor: pointer; }
-
-        #security-alert {
-            position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%);
-            background: rgba(0, 255, 255, 0.15); backdrop-filter: blur(10px);
-            border: 1px solid var(--text); color: var(--text); padding: 15px 40px;
-            border-radius: 50px; font-weight: bold; letter-spacing: 2px;
-            transition: 0.5s; z-index: 10000; box-shadow: 0 0 20px var(--glow);
+        h3 {
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+            text-transform: uppercase;
+            font-size: 1.1rem;
         }
 
-        .hex-grid { position: relative; height: 250px; margin-top: 20px; }
-        .hexagon {
-            position: absolute; width: 100px; height: 110px;
-            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-            border: 2px solid var(--glow); overflow: hidden; cursor: pointer;
+        @media (max-width: 800px) {
+            .container { grid-template-columns: 1fr; }
         }
-        .hexagon img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
-        .hex-main { width: 170px; height: 190px; left: 180px; top: 10px; border-width: 3px; }
-        .hex-1 { left: 80px; top: 20px; } .hex-2 { left: 20px; top: 90px; }
-        .hex-3 { left: 80px; top: 160px; } .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
 
-    <div class="bg-glow"></div>
-    <div id="security-alert">Copyright - Acesso Proibido</div>
-    
-    <div id="lightbox" onclick="this.style.display='none'" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:none; justify-content:center; align-items:center; z-index:9999; backdrop-filter:blur(15px); cursor:zoom-out;">
-        <img id="zoom-img" style="max-width:80%; max-height:80%; border:2px solid var(--text); border-radius:10px;">
-    </div>
-
-    <div class="hologram-frame" id="card">
-        <div class="view active" id="view-home">
-            <div class="home-left">
-                <h1 style="color: var(--text); font-size: 3rem; margin: 0; letter-spacing: 5px;">AURORA LUNA</h1>
-                <p style="color: #88c9cc; font-size: 0.9rem;">Toque no centro para acessar os registros estelares.</p>
-                
-                <div class="hex-grid">
-                    <div class="hexagon hex-1" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-                    <div class="hexagon hex-2" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
-                    <div class="hexagon hex-3" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-                    
-                    <div class="hexagon hex-main" onclick="startSystem()">
-                        <img src="https://i.imgur.com/YDKnxJi.jpeg" style="opacity: 1;">
-                        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; font-size:2.5rem; text-shadow: 0 0 15px var(--glow);">
-                            <i class="fas fa-fingerprint"></i>
-                        </div>
-                    </div>
-
-                    <div class="hexagon hex-4" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-                </div>
-                <h1 id="xatspace-welcome"></h1>
+    <div class="container">
+        <div class="left-col">
+            <div class="header-profile">
+                <img src="0h6IQIZ.jpeg" alt="Banner" class="banner-top">
+                <img src="YDKnxJi.jpeg" alt="Profile" class="profile-pic">
             </div>
 
-            <div class="gallery-container">
-                <div style="color: var(--text); font-size: 0.8rem; text-align: right; letter-spacing: 2px; margin-bottom: 5px;">GALERIA DE FOTOS</div>
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+            <div class="info">
+                <h1>GABRIEL DESIGN</h1>
+                <p>Digital Designer • Front-end Developer • Creative Mind</p>
+                <button class="btn">FOLLOW</button>
+            </div>
+
+            <div class="glass-panel">
+                <h3>Music Player</h3>
+                <div class="player-controls">
+                    <i class="fas fa-step-backward"></i>
+                    <i class="fas fa-play-circle fa-2x" id="playBtn"></i>
+                    <i class="fas fa-step-forward"></i>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <div class="track-list">
+                    <div class="track-item"><span>1. Digital Dreams</span> <span>03:45</span></div>
+                    <div class="track-item"><span>2. Neon Horizons</span> <span>04:12</span></div>
+                    <div class="track-item"><span>3. Cyberpunk Night</span> <span>02:58</span></div>
+                </div>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button class="btn btn-purple">SPOTIFY</button>
+                    <button class="btn">APPLE MUSIC</button>
+                </div>
             </div>
         </div>
 
-        <div class="view hidden" id="view-profile">
-            <div style="flex:1; display:flex; flex-direction:column; align-items:center; border-right:1px solid rgba(0,255,255,0.1); padding-right:20px;">
-                <div style="width:200px; height:220px; clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); border:3px solid var(--text); box-shadow:0 0 30px var(--glow);">
-                    <img src="https://i.imgur.com/YDKnxJi.jpeg" style="width:100%; height:100%; object-fit:cover;">
-                </div>
-                <h2 style="margin:15px 0 2px 0; color:#fff;">AURORA LUNA</h2>
-                <div style="color: var(--text); font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 12px; opacity: 0.8;">ID: 123456</div>
-                
-                <button onclick="changeView('view-home')" style="background:transparent; border:1px solid #555; color:var(--text); padding:5px 15px; border-radius:20px; cursor:pointer; font-size:0.6rem;"><i class="fas fa-chevron-left"></i> Voltar</button>
+        <div class="right-col">
+            <h3>Photo Gallery</h3>
+            <div class="gallery-grid">
+                <img src="0h6IQIZ.jpeg" class="gallery-item" alt="Galeria 1">
+                <img src="YDKnxJi.jpeg" class="gallery-item" alt="Galeria 2">
+                <img src="0h6IQIZ.jpeg" class="gallery-item" alt="Galeria 3">
+                <img src="0h6IQIZ.jpeg" class="gallery-item large" alt="Galeria 4">
+                <img src="YDKnxJi.jpeg" class="gallery-item" alt="Galeria 5">
             </div>
 
-            <div style="flex:1.5; padding-left:20px; display: flex; flex-direction: column;">
-                <div style="margin-bottom:10px;">
-                    <div style="font-size:0.7rem; color:#55a; text-transform:uppercase; letter-spacing:2px;">Idade Estelar</div>
-                    <div style="font-size:1.3rem; color:#fff; margin-bottom:10px;">24 Ciclos</div>
-                </div>
+            <div class="glass-panel">
+                <h3>Biography</h3>
+                <p style="font-size: 0.85rem; line-height: 1.6; color: #ccc;">
+                    Especialista em criação de conteúdo customizado para plataformas digitais. 
+                    Focado em UI/UX com estética futurista, transformando ideias em experiências visuais únicas através de código limpo e design inovador.
+                </p>
+                <button class="btn" style="width: 100%;">CONTACT ME</button>
+            </div>
 
-                <div class="holo-player">
-                    <div id="track-name" style="font-size:0.7rem; color:#55a; text-transform:uppercase; margin-bottom:10px;">Aguardando Início...</div>
-                    <div style="display:flex; align-items:center; gap:15px;">
-                        <i id="play-icon" class="fas fa-pause" style="color:#fff; cursor:pointer;" onclick="togglePlay()"></i>
-                        <div style="flex:1; height:2px; background:rgba(255,255,255,0.1); position:relative;">
-                            <div id="progress-bar" style="width:0%; height:100%; background:var(--text); box-shadow:0 0 10px var(--text);"></div>
-                        </div>
-                        <input type="range" class="volume-ctrl" min="0" max="1" step="0.1" value="0.5" oninput="changeVolume(this.value)">
-                    </div>
-                </div>
-
-                <div class="thought-section">
-                    <div class="thought-label">Pensamento</div>
-                    <div id="thought-text"></div>
+            <div class="glass-panel" style="margin-top: 20px;">
+                <h3>Status & Events</h3>
+                <div class="track-list">
+                    <div class="track-item"><span>New Project Launch</span> <span style="color: var(--primary);">GET INFO</span></div>
+                    <div class="track-item"><span>Community Meetup</span> <span style="color: var(--primary);">JOIN</span></div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const playlist = [
-            { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
-            { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
-            { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
-            { name: "The Sound of Silence", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
-            { name: "Desireless - Voyage Voyage", url: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
-        ];
+        // Efeito simples de play/pause no player
+        const playBtn = document.getElementById('playBtn');
+        let isPlaying = false;
 
-        let currentTrack = 0;
-        let isSystemStarted = false;
-        const audio = new Audio();
-        audio.volume = 0.5;
-
-        // SEGURANÇA
-        function showAlert() {
-            const alert = document.getElementById('security-alert');
-            alert.style.bottom = '30px';
-            setTimeout(() => alert.style.bottom = '-100px', 2000);
-        }
-        document.addEventListener('keydown', e => {
-            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 'i' || e.key === 'I')) { e.preventDefault(); showAlert(); }
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if(isPlaying) {
+                playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
+                playBtn.style.color = '#00d2ff';
+            } else {
+                playBtn.classList.replace('fa-pause-circle', 'fa-play-circle');
+                playBtn.style.color = '#fff';
+            }
         });
-        document.addEventListener('contextmenu', e => { e.preventDefault(); showAlert(); });
 
-        // PLAYER
-        function loadTrack(index) {
-            audio.src = playlist[index].url;
-            document.getElementById('track-name').innerText = "Playing: " + playlist[index].name;
-            audio.play();
-        }
-        audio.onended = () => { currentTrack = (currentTrack + 1) % playlist.length; loadTrack(currentTrack); };
-        audio.ontimeupdate = () => {
-            const pct = (audio.currentTime / audio.duration) * 100;
-            document.getElementById('progress-bar').style.width = (pct || 0) + "%";
-        };
-
-        // DIGITAÇÃO DO PENSAMENTO
-        const phrase = "O contrário do pessimismo raramente é o otimismo. O contrário do pessimismo, se não é a boa intenção de injetar força nos fracos, o que é bonito e faz bem, é quase sempre a idiota.";
-        let pIdx = 0;
-        function typeThought() {
-            if (pIdx < phrase.length) {
-                document.getElementById("thought-text").innerHTML += phrase.charAt(pIdx);
-                pIdx++; setTimeout(typeThought, 50);
-            }
-        }
-
-        // INICIAR TUDO NA DIGITAL
-        function startSystem() {
-            changeView('view-profile');
-            if (!isSystemStarted) {
-                loadTrack(currentTrack);
-                setTimeout(typeThought, 1000);
-                isSystemStarted = true;
-            }
-        }
-
-        function togglePlay() {
-            if (audio.paused) { audio.play(); document.getElementById('play-icon').className = "fas fa-pause"; }
-            else { audio.pause(); document.getElementById('play-icon').className = "fas fa-play"; }
-        }
-
-        function changeVolume(val) { audio.volume = val; }
-
-        function changeView(viewId) {
-            document.querySelectorAll('.view').forEach(v => { v.classList.remove('active'); v.classList.add('hidden'); });
-            document.getElementById(viewId).classList.replace('hidden', 'active');
-        }
-
-        function openZoom(url) {
-            document.getElementById('zoom-img').src = url;
-            document.getElementById('lightbox').style.display = 'flex';
-        }
-
-        // DIGITAÇÃO HOME
-        const welcomeTxt = "BEM VINDOS AO MEU XATSPACE";
-        let wIdx = 0;
-        function typeWelcome() {
-            if (wIdx < welcomeTxt.length) {
-                document.getElementById("xatspace-welcome").innerHTML += welcomeTxt.charAt(wIdx);
-                wIdx++; setTimeout(typeWelcome, 120);
-            }
-        }
-        window.onload = typeWelcome;
-
-        const card = document.getElementById('card');
-        document.addEventListener('mousemove', (e) => {
-            let xAxis = (window.innerWidth / 2 - e.pageX) / 45;
-            let yAxis = (window.innerHeight / 2 - e.pageY) / 45;
-            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-        });
+        // Bloqueio de clique direito para proteção (opcional, como você costuma usar)
+        document.addEventListener('contextmenu', event => event.preventDefault());
     </script>
 </body>
 </html>
