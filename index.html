@@ -133,13 +133,21 @@
                         <b>Idioma:</b> Português - Espanhol
                     </div>
                 </div>
+                
                 <button class="btn primary" onclick="abrirModal('modalAmigo')">Adicionar Amigo</button>
+                
+                <button class="btn" onclick="toggleListaAmigos()">Amigos</button>
+                <div id="menuAmigos" class="submenu">
+                    <div id="listaAmigos">Conectando...</div>
+                </div>
+
                 <button class="btn" onclick="toggleGallery()">Minhas Fotos</button>
                 <button class="btn" onclick="toggleComunidade()">Comunidades xat</button>
                 <div id="menuComunidade" class="submenu">
                     <a href="https://xat.com/TUGA" target="_blank" class="btn btn-sub">Xat TUGA</a>
                     <a href="https://xat.com/butecopremium" target="_blank" class="btn btn-sub">Xat Buteco</a>
                 </div>
+                
                 <button class="btn primary" onclick="togglePlayer()"><i class="fas fa-music"></i> Player</button>
                 <div id="playerBox">
                     <div class="track-info" id="trackName">Parado</div>
@@ -165,12 +173,8 @@
                 <div class="gallery-item" style="background-image: url('https://i.imgur.com/MXo7l6I.jpeg');" onclick="openZoom(this)"></div>
                 <div class="gallery-item" style="background-image: url('https://i.imgur.com/BGULIuI.jpeg');" onclick="openZoom(this)"></div>
                 <div class="gallery-item" style="background-image: url('https://i.imgur.com/aeyBhFj.jpeg');" onclick="openZoom(this)"></div>
-                <div class="gallery-item" style="background-image: url('https://i.imgur.com/BGULIuI.jpeg');" onclick="openZoom(this)"></div>
             </div>
-            <div class="box">
-                <h3 style="color:#00d9ff; margin:0 0 15px 0;">Amigos (Clique para excluir)</h3>
-                <div id="listaAmigos">Conectando...</div>
-            </div>
+
             <div class="box">
                 <p style="font-weight: bold; margin-top: 0;">Mural Público</p>
                 <input type="text" id="nomeUsuario" placeholder="Seu Nome">
@@ -207,6 +211,7 @@
         function toggleGallery() { const g = document.getElementById('galeriaDireita'); g.style.display = (g.style.display==='grid'?'none':'grid'); }
         function toggleComunidade() { const m = document.getElementById('menuComunidade'); m.style.display = (m.style.display==='flex'?'none':'flex'); }
         function togglePerfil() { const p = document.getElementById('menuPerfil'); p.style.display = (p.style.display==='flex'?'none':'flex'); }
+        function toggleListaAmigos() { const l = document.getElementById('menuAmigos'); l.style.display = (l.style.display==='flex'?'none':'flex'); }
         function voltarInicio() { document.getElementById('galeriaDireita').style.display='none'; window.scrollTo(0,0); }
         function openZoom(el) { document.getElementById('imgZoomed').src = el.style.backgroundImage.slice(5, -2); document.getElementById('zoomOverlay').style.display = 'flex'; }
         function openZoomManual(url) { document.getElementById('imgZoomed').src = url; document.getElementById('zoomOverlay').style.display = 'flex'; }
@@ -238,7 +243,7 @@
             snap.forEach(item => {
                 const d = document.createElement('div');
                 d.className = 'friend-item';
-                d.style = "background:rgba(255,255,255,0.05); padding:10px; margin-bottom:5px; border-left:3px solid #00d9ff; border-radius:4px;";
+                d.style = "background:rgba(255,255,255,0.05); padding:10px; margin-bottom:5px; border-left:3px solid #00d9ff; border-radius:4px; font-size:13px;";
                 d.innerText = item.val();
                 d.onclick = () => prepararExclusao(item.key, 'amigos');
                 l.appendChild(d);
