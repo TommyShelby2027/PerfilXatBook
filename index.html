@@ -71,15 +71,12 @@
         .info-perfil { font-size: 14px; color: #e0e0e0; text-align: left; line-height: 1.6; padding: 5px; }
         .info-perfil b { color: #00d9ff; }
 
-        /* --- GALERIA E ZOOM --- */
         .gallery-container { display: none; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
         .gallery-item { width: 100%; aspect-ratio: 1/1; border-radius: 10px; background-size: cover; background-position: center; border: 2px solid rgba(0, 217, 255, 0.3); cursor: pointer; transition: 0.3s; }
-        .gallery-item:hover { border-color: #00d9ff; transform: scale(1.02); }
 
         .zoom-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); justify-content: center; align-items: center; z-index: 5000; backdrop-filter: blur(10px); }
         .zoom-overlay img { max-width: 90%; max-height: 90%; border-radius: 10px; border: 3px solid #00d9ff; }
 
-        /* --- INTERAÇÃO --- */
         .friend-item, .publicacao { cursor: pointer; transition: 0.2s; }
         .friend-item:hover, .publicacao:hover { background: rgba(0, 217, 255, 0.1) !important; }
 
@@ -88,7 +85,7 @@
         input, textarea { width: 100%; padding: 10px; margin-bottom: 15px; background: #000; border: 1px solid #333; color: white; border-radius: 5px; outline: none; }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body oncontextmenu="triggerAlert(); return false;">
 
     <div class="bg-glow"></div>
     <div class="brand-footer">XatBook</div>
@@ -127,7 +124,6 @@
             
             <div class="box">
                 <button class="btn" onclick="voltarInicio()">Início</button>
-                
                 <button class="btn" onclick="togglePerfil()">Perfil</button>
                 <div id="menuPerfil" class="submenu">
                     <div class="info-perfil">
@@ -137,7 +133,6 @@
                         <b>Idioma:</b> Português - Espanhol
                     </div>
                 </div>
-
                 <button class="btn primary" onclick="abrirModal('modalAmigo')">Adicionar Amigo</button>
                 <button class="btn" onclick="toggleGallery()">Minhas Fotos</button>
                 <button class="btn" onclick="toggleComunidade()">Comunidades xat</button>
@@ -145,9 +140,7 @@
                     <a href="https://xat.com/TUGA" target="_blank" class="btn btn-sub">Xat TUGA</a>
                     <a href="https://xat.com/butecopremium" target="_blank" class="btn btn-sub">Xat Buteco</a>
                 </div>
-                
                 <button class="btn primary" onclick="togglePlayer()"><i class="fas fa-music"></i> Player</button>
-                
                 <div id="playerBox">
                     <div class="track-info" id="trackName">Parado</div>
                     <div class="player-controls">
@@ -172,21 +165,17 @@
                 <div class="gallery-item" style="background-image: url('https://i.imgur.com/MXo7l6I.jpeg');" onclick="openZoom(this)"></div>
                 <div class="gallery-item" style="background-image: url('https://i.imgur.com/BGULIuI.jpeg');" onclick="openZoom(this)"></div>
                 <div class="gallery-item" style="background-image: url('https://i.imgur.com/aeyBhFj.jpeg');" onclick="openZoom(this)"></div>
-                <div class="gallery-item" style="background-image: url('https://i.imgur.com/BGULIuI.jpeg');" onclick="openZoom(this)"></div>
             </div>
-
             <div class="box">
                 <h3 style="color:#00d9ff; margin:0 0 15px 0;">Amigos (Clique para excluir)</h3>
                 <div id="listaAmigos">Conectando...</div>
             </div>
-
             <div class="box">
                 <p style="font-weight: bold; margin-top: 0;">Mural Público</p>
                 <input type="text" id="nomeUsuario" placeholder="Seu Nome">
                 <textarea id="textoPost" rows="3" placeholder="Recado..."></textarea>
                 <button class="btn primary" onclick="publicar()">Publicar</button>
             </div>
-
             <div id="feed"></div>
         </div>
     </div>
@@ -205,7 +194,6 @@
         const SENHA_ADM = "1009";
         let idRemover = "", tipoRemover = "";
 
-        // SEGURANÇA RIGOROSA
         function triggerAlert() {
             const alert = document.getElementById('security-alert');
             alert.style.bottom = '30px';
@@ -213,7 +201,6 @@
         }
         document.addEventListener('keydown', e => { if((e.ctrlKey && (e.key==='u'||e.key==='s'||e.key==='i')) || e.keyCode===123) { e.preventDefault(); triggerAlert(); } });
 
-        // INTERFACE
         function abrirModal(id) { document.getElementById(id).style.display = 'flex'; }
         function fecharModal(id) { document.getElementById(id).style.display = 'none'; }
         function toggleGallery() { const g = document.getElementById('galeriaDireita'); g.style.display = (g.style.display==='grid'?'none':'grid'); }
@@ -223,7 +210,6 @@
         function openZoom(el) { document.getElementById('imgZoomed').src = el.style.backgroundImage.slice(5, -2); document.getElementById('zoomOverlay').style.display = 'flex'; }
         function openZoomManual(url) { document.getElementById('imgZoomed').src = url; document.getElementById('zoomOverlay').style.display = 'flex'; }
 
-        // EXCLUSÃO
         function prepararExclusao(id, tipo) { idRemover = id; tipoRemover = tipo; abrirModal('modalRemover'); }
         document.getElementById('btnConfirmarRemover').onclick = function() {
             if(document.getElementById('senhaAdmDel').value === SENHA_ADM) {
@@ -233,13 +219,11 @@
             } else { alert("Senha Incorreta!"); }
         };
 
-        // FIREBASE SYNC
         function publicar() {
             const n = document.getElementById('nomeUsuario').value;
             const t = document.getElementById('textoPost').value;
             if(n && t) db.ref('posts').push({ nome: n, texto: t });
         }
-
         function confirmarAdicionarAmigo() {
             const n = document.getElementById('nomeAmigoInput').value;
             if(document.getElementById('senhaAdmAdd').value === SENHA_ADM) {
@@ -272,7 +256,6 @@
             });
         });
 
-        // PLAYER DE MÚSICA
         const playlist = [
             { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
             { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },
