@@ -39,7 +39,7 @@
             padding: 40px;
             box-sizing: border-box;
             display: flex;
-            overflow: hidden; /* Garante que o conteúdo não saia na transição */
+            overflow: hidden;
         }
 
         /* ESTADOS DE VISIBILIDADE */
@@ -66,6 +66,24 @@
             pointer-events: auto;
         }
 
+        /* BANNER ANIMADO (NOVO) */
+        .welcome-banner {
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            color: var(--text);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            animation: bannerGlow 2s infinite alternate;
+            border-left: 3px solid var(--text);
+            padding-left: 10px;
+        }
+
+        @keyframes bannerGlow {
+            from { text-shadow: 0 0 5px var(--glow); opacity: 0.8; }
+            to { text-shadow: 0 0 20px var(--text), 0 0 30px var(--glow); opacity: 1; }
+        }
+
         /* VIEW 1: COLMEIA (HOME) */
         .home-left { flex: 2; }
         .hex-grid { position: relative; height: 250px; margin-top: 20px; }
@@ -80,6 +98,46 @@
         .hex-main { width: 170px; height: 190px; left: 180px; top: 10px; cursor: pointer; border-width: 3px; }
         .hex-1 { left: 80px; top: 20px; } .hex-2 { left: 20px; top: 90px; }
         .hex-3 { left: 80px; top: 160px; } .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
+
+        /* GALERIA LATERAL (MODIFICADA) */
+        .gallery-container {
+            flex: 0.8; 
+            border-left: 1px solid rgba(0,255,255,0.1); 
+            padding-left: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px;
+            height: 100%;
+        }
+
+        .gallery-item {
+            height: 90px; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            border: 1px solid var(--glass);
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: 0.4s;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--text);
+            box-shadow: 0 0 15px var(--glow);
+            transform: translateX(-5px);
+        }
+
+        .gallery-item:hover img {
+            opacity: 1;
+            transform: scale(1.1);
+        }
 
         /* VIEW 2: PERFIL DETALHADO */
         .profile-photo-area {
@@ -132,6 +190,8 @@
         
         <div class="view active" id="view-home">
             <div class="home-left">
+                <span class="welcome-banner">Bem vindos ao meuxatspace</span>
+                
                 <h1 style="color: var(--text); font-size: 3rem; margin: 0; letter-spacing: 5px;">AURORA LUNA</h1>
                 <p style="color: #88c9cc; font-size: 0.9rem;">Toque no centro para acessar os registros estelares.</p>
                 
@@ -151,10 +211,24 @@
                 </div>
             </div>
 
-            <div style="flex: 0.8; border-left: 1px solid rgba(0,255,255,0.1); padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
-                <div style="color: #fff; font-size: 0.8rem; text-align: right; letter-spacing: 2px;">VISUAL DIARY</div>
-                <div style="height: 100px; border-radius: 20px 5px; overflow: hidden; border: 1px solid var(--glass);" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg" width="100%" height="100%" style="object-fit: cover;"></div>
-                <div style="height: 100px; border-radius: 5px 20px; overflow: hidden; border: 1px solid var(--glass);" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg" width="100%" height="100%" style="object-fit: cover;"></div>
+            <div class="gallery-container">
+                <div style="color: var(--text); font-size: 0.8rem; text-align: right; letter-spacing: 2px; margin-bottom: 5px;">GALERIA DE FOTOS</div>
+                
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')">
+                    <img src="https://i.imgur.com/0h6IQIZ.jpeg">
+                </div>
+                
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')">
+                    <img src="https://i.imgur.com/YDKnxJi.jpeg">
+                </div>
+                
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')">
+                    <img src="https://i.imgur.com/0h6IQIZ.jpeg">
+                </div>
+
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')">
+                    <img src="https://i.imgur.com/YDKnxJi.jpeg">
+                </div>
             </div>
         </div>
 
@@ -190,7 +264,6 @@
     </div>
 
     <script>
-        // Função para trocar de "página" dentro do holograma
         function changeView(viewId) {
             document.getElementById('view-home').classList.remove('active');
             document.getElementById('view-home').classList.add('hidden');
@@ -202,19 +275,16 @@
             nextView.classList.add('active');
         }
 
-        // Função para o Zoom das fotos
         function openZoom(url) {
             document.getElementById('zoom-img').src = url;
             document.getElementById('lightbox').style.display = 'flex';
         }
 
-        // Mostrar/Esconder Player
         function togglePlayer() {
             const player = document.getElementById('music-player');
             player.style.display = (player.style.display === 'block') ? 'none' : 'block';
         }
 
-        // Parallax 3D suave
         const card = document.getElementById('card');
         document.addEventListener('mousemove', (e) => {
             let xAxis = (window.innerWidth / 2 - e.pageX) / 45;
@@ -222,7 +292,6 @@
             card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
 
-        // Bloqueio de segurança
         document.addEventListener('contextmenu', e => e.preventDefault());
     </script>
 </body>
