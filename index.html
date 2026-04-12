@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hologram Profile - Seamless Transition</title>
+    <title>Hologram Profile - Aurora Luna</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
@@ -13,7 +13,7 @@
             --transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* TRAVAS DE SEGURANÇA CSS */
+        /* TRAVAS DE SEGURANÇA RIGOROSAS */
         * {
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -59,6 +59,7 @@
         .hidden { opacity: 0; transform: scale(0.9) translateZ(-100px); pointer-events: none; }
         .active { opacity: 1; transform: scale(1) translateZ(0); pointer-events: auto; }
 
+        /* BANNER HOME */
         #xatspace-welcome {
             font-size: 2.2rem; color: var(--text); text-transform: uppercase;
             letter-spacing: 4px; margin-top: 40px; border-right: 4px solid var(--glow);
@@ -66,8 +67,31 @@
             display: inline-block; animation: blink-caret 0.8s step-end infinite;
         }
 
+        /* ESTILO DO PENSAMENTO */
+        .thought-section {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .thought-label {
+            font-size: 0.8rem;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        #thought-text {
+            color: #88c9cc;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            font-style: italic;
+            min-height: 60px;
+        }
+
         @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: var(--glow); } }
 
+        /* GALERIA */
         .gallery-container { flex: 0.8; border-left: 1px solid rgba(0,255,255,0.1); padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
         .gallery-item { height: 85px; border-radius: 10px; overflow: hidden; border: 1px solid var(--glass); cursor: pointer; transition: 0.4s; }
         .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.4s; }
@@ -76,7 +100,7 @@
 
         .holo-player {
             background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
-            border-radius: 15px; padding: 15px; margin-top: 20px;
+            border-radius: 15px; padding: 15px; margin-top: 15px;
         }
         .volume-ctrl { width: 80px; accent-color: var(--text); cursor: pointer; }
 
@@ -151,12 +175,10 @@
                 <button onclick="changeView('view-home')" style="background:transparent; border:1px solid #555; color:var(--text); padding:5px 15px; border-radius:20px; cursor:pointer; font-size:0.6rem;"><i class="fas fa-chevron-left"></i> Voltar</button>
             </div>
 
-            <div style="flex:1.5; padding-left:20px;">
-                <div style="margin-bottom:20px;">
+            <div style="flex:1.5; padding-left:20px; display: flex; flex-direction: column;">
+                <div style="margin-bottom:10px;">
                     <div style="font-size:0.7rem; color:#55a; text-transform:uppercase; letter-spacing:2px;">Idade Estelar</div>
                     <div style="font-size:1.3rem; color:#fff; margin-bottom:10px;">24 Ciclos</div>
-                    <div style="font-size:0.7rem; color:#55a; text-transform:uppercase; letter-spacing:2px;">Sobre Mim</div>
-                    <p style="color:#88c9cc; font-size:0.85rem; line-height:1.5;">Artista digital e viajante estelar.</p>
                 </div>
 
                 <div class="holo-player">
@@ -166,9 +188,13 @@
                         <div style="flex:1; height:2px; background:rgba(255,255,255,0.1); position:relative;">
                             <div id="progress-bar" style="width:0%; height:100%; background:var(--text); box-shadow:0 0 10px var(--text);"></div>
                         </div>
-                        <i class="fas fa-volume-down" style="color:var(--text); font-size:0.8rem;"></i>
                         <input type="range" class="volume-ctrl" min="0" max="1" step="0.1" value="0.5" oninput="changeVolume(this.value)">
                     </div>
+                </div>
+
+                <div class="thought-section">
+                    <div class="thought-label">Pensamento</div>
+                    <div id="thought-text"></div>
                 </div>
             </div>
         </div>
@@ -184,54 +210,56 @@
         ];
 
         let currentTrack = 0;
-        let isMusicStarted = false;
+        let isSystemStarted = false;
         const audio = new Audio();
         audio.volume = 0.5;
 
-        // SISTEMA DE SEGURANÇA RIGOROSO
+        // SEGURANÇA
         function showAlert() {
             const alert = document.getElementById('security-alert');
             alert.style.bottom = '30px';
             setTimeout(() => alert.style.bottom = '-100px', 2000);
         }
-
         document.addEventListener('keydown', e => {
-            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'i' || e.key === 'I')) {
-                e.preventDefault(); showAlert();
-            }
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 'i' || e.key === 'I')) { e.preventDefault(); showAlert(); }
         });
         document.addEventListener('contextmenu', e => { e.preventDefault(); showAlert(); });
-        document.addEventListener('dragstart', e => e.preventDefault());
 
-        // LÓGICA DO PLAYER PERSISTENTE
+        // PLAYER
         function loadTrack(index) {
             audio.src = playlist[index].url;
             document.getElementById('track-name').innerText = "Playing: " + playlist[index].name;
-            audio.play().catch(e => console.log("Erro ao tocar"));
+            audio.play();
+        }
+        audio.onended = () => { currentTrack = (currentTrack + 1) % playlist.length; loadTrack(currentTrack); };
+        audio.ontimeupdate = () => {
+            const pct = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('progress-bar').style.width = (pct || 0) + "%";
+        };
+
+        // DIGITAÇÃO DO PENSAMENTO
+        const phrase = "O contrário do pessimismo raramente é o otimismo. O contrário do pessimismo, se não é a boa intenção de injetar força nos fracos, o que é bonito e faz bem, é quase sempre a idiota.";
+        let pIdx = 0;
+        function typeThought() {
+            if (pIdx < phrase.length) {
+                document.getElementById("thought-text").innerHTML += phrase.charAt(pIdx);
+                pIdx++; setTimeout(typeThought, 50); // Digitação mais rápida para frases longas
+            }
         }
 
-        audio.onended = () => {
-            currentTrack = (currentTrack + 1) % playlist.length;
-            loadTrack(currentTrack);
-        };
-
-        audio.ontimeupdate = () => {
-            const progress = (audio.currentTime / audio.duration) * 100;
-            document.getElementById('progress-bar').style.width = (progress || 0) + "%";
-        };
-
+        // INICIAR TUDO NA DIGITAL
         function startSystem() {
             changeView('view-profile');
-            if (!isMusicStarted) {
+            if (!isSystemStarted) {
                 loadTrack(currentTrack);
-                isMusicStarted = true;
+                setTimeout(typeThought, 1000);
+                isSystemStarted = true;
             }
         }
 
         function togglePlay() {
-            const icon = document.getElementById('play-icon');
-            if (audio.paused) { audio.play(); icon.className = "fas fa-pause"; }
-            else { audio.pause(); icon.className = "fas fa-play"; }
+            if (audio.paused) { audio.play(); document.getElementById('play-icon').className = "fas fa-pause"; }
+            else { audio.pause(); document.getElementById('play-icon').className = "fas fa-play"; }
         }
 
         function changeVolume(val) { audio.volume = val; }
@@ -246,18 +274,17 @@
             document.getElementById('lightbox').style.display = 'flex';
         }
 
-        // EFEITO DIGITANDO
-        const text = "BEM VINDOS AO MEU XATSPACE";
-        let idx = 0;
-        function typeWriter() {
-            if (idx < text.length) {
-                document.getElementById("xatspace-welcome").innerHTML += text.charAt(idx);
-                idx++; setTimeout(typeWriter, 120);
+        // DIGITAÇÃO HOME
+        const welcomeTxt = "BEM VINDOS AO MEU XATSPACE";
+        let wIdx = 0;
+        function typeWelcome() {
+            if (wIdx < welcomeTxt.length) {
+                document.getElementById("xatspace-welcome").innerHTML += welcomeTxt.charAt(wIdx);
+                wIdx++; setTimeout(typeWelcome, 120);
             }
         }
-        window.onload = typeWriter;
+        window.onload = typeWelcome;
 
-        // PARALLAX 3D
         const card = document.getElementById('card');
         document.addEventListener('mousemove', (e) => {
             let xAxis = (window.innerWidth / 2 - e.pageX) / 45;
