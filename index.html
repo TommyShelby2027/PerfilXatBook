@@ -3,142 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Holográfico - Aurora Luna</title>
+    <title>Perfil Holográfico - Inovação</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --glow-color: rgba(0, 255, 255, 0.6);
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --neon-border: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --glow: rgba(0, 255, 255, 0.5);
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(0, 255, 255, 0.2);
+            --text: #b2fefa;
         }
 
         body {
-            background: #050a0f; /* Fundo escuro profundo */
+            background: #03070a;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            font-family: 'Cinzel', serif; /* Fonte elegante estilo a da foto */
-            overflow-x: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            perspective: 1000px;
         }
 
-        /* O PAINEL FLUTUANTE */
-        .hologram-card {
-            width: 900px;
-            height: 650px;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(25px);
-            border-radius: 30px;
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            position: relative;
+        /* PAINEL HOLOGRÁFICO */
+        .hologram-frame {
+            width: 950px;
+            height: 600px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid var(--border);
             display: flex;
             padding: 40px;
-            box-shadow: 0 0 50px rgba(0, 242, 254, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.05);
-            animation: float 6s ease-in-out infinite;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.15);
+            transition: transform 0.1s ease;
+            transform-style: preserve-3d;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotateX(2deg); }
-            50% { transform: translateY(-15px) rotateX(-2deg); }
-        }
-
-        /* LADO ESQUERDO: CONTEÚDO */
-        .main-content {
+        /* CONTEÚDO ESQUERDO */
+        .main-info {
             flex: 2;
-            padding-right: 30px;
+            display: flex;
+            flex-direction: column;
         }
 
         h1 {
             font-size: 3.5rem;
             margin: 0;
-            color: #b2fefa;
-            letter-spacing: 5px;
-            text-shadow: 0 0 15px var(--glow-color);
+            color: var(--text);
+            letter-spacing: 6px;
+            text-shadow: 0 0 20px var(--glow);
+            font-family: serif;
         }
 
-        .bio-subtitle {
+        .description {
             color: #88c9cc;
             font-size: 0.9rem;
+            max-width: 480px;
             line-height: 1.6;
-            max-width: 500px;
-            margin: 20px 0;
-            font-family: 'Segoe UI', sans-serif;
+            margin: 15px 0 40px 0;
         }
 
-        /* GRADE DE HEXÁGONOS (COLMEIA) */
-        .hexagon-grid {
+        /* HEXÁGONOS (ESTILO COLMEIA) */
+        .hex-container {
             position: relative;
             height: 250px;
-            margin-top: 40px;
         }
 
-        .hex {
+        .hexagon {
             position: absolute;
             width: 100px;
             height: 110px;
-            background: #222;
             clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-            border: 2px solid var(--glow-color);
-            transition: 0.5s;
+            border: 2px solid var(--glow);
             overflow: hidden;
+            transition: 0.4s;
         }
 
-        .hex img {
+        .hexagon img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.7;
-            transition: 0.5s;
+            opacity: 0.6;
+            transition: 0.4s;
         }
 
-        .hex:hover { transform: scale(1.1); z-index: 10; border-color: #fff; }
-        .hex:hover img { opacity: 1; }
+        .hexagon:hover { transform: scale(1.1); z-index: 5; border-color: #fff; }
+        .hexagon:hover img { opacity: 1; }
 
-        /* Posições dos Hexágonos conforme a foto */
-        .hex.center { width: 180px; height: 200px; left: 180px; top: 0; }
-        .hex.n1 { left: 70px; top: 10px; }
-        .hex.n2 { left: 10px; top: 75px; }
-        .hex.n3 { left: 70px; top: 140px; }
-        .hex.n4 { left: 370px; top: 150px; width: 80px; height: 90px; }
+        /* Posições */
+        .hex-main { width: 170px; height: 190px; left: 180px; top: 10px; opacity: 1; }
+        .hex-1 { left: 80px; top: 20px; }
+        .hex-2 { left: 20px; top: 90px; }
+        .hex-3 { left: 80px; top: 160px; }
+        .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
 
-        /* RESONANCE PLAYER */
-        .player-container {
-            margin-top: 50px;
-            background: rgba(0, 0, 0, 0.4);
+        /* PLAYER DE ÁUDIO FUTURISTA */
+        .player-box {
+            margin-top: auto;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
             border-radius: 15px;
             padding: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
         }
 
-        .player-title { color: #fff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
-
-        .controls {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-top: 10px;
-        }
-
-        .progress-bar {
-            flex: 1;
-            height: 3px;
+        .track-info { font-size: 0.7rem; color: #fff; letter-spacing: 1px; margin-bottom: 10px; display: block;}
+        
+        .progress-line {
+            width: 100%;
+            height: 2px;
             background: rgba(255,255,255,0.1);
-            position: relative;
+            margin: 10px 0;
         }
 
-        .progress-inner {
-            width: 40%;
+        .progress-active {
+            width: 35%;
             height: 100%;
-            background: var(--glow-color);
-            box-shadow: 0 0 10px var(--glow-color);
+            background: var(--text);
+            box-shadow: 0 0 10px var(--text);
         }
 
-        /* LADO DIREITO: VISUAL DIARY */
-        .visual-diary {
+        /* VISUAL DIARY (DIREITA) */
+        .diary-column {
             flex: 0.8;
             border-left: 1px solid rgba(0, 255, 255, 0.1);
-            padding-left: 20px;
+            padding-left: 30px;
             display: flex;
             flex-direction: column;
             gap: 15px;
@@ -146,98 +137,85 @@
 
         .diary-title {
             text-align: right;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: #fff;
-            margin-bottom: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
         }
 
-        .diary-item {
+        .diary-frame {
             width: 100%;
-            height: 110px;
-            border-radius: 20px 5px 20px 5px; /* Formas irregulares como na foto */
+            height: 105px;
+            border-radius: 30px 5px 30px 5px;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
         }
 
-        .diary-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* EFEITO DE LUZ NO FUNDO */
-        .light-ray {
-            position: absolute;
-            bottom: -100px;
-            width: 100%;
-            height: 200px;
-            background: radial-gradient(circle, rgba(0, 242, 254, 0.2) 0%, transparent 70%);
-            filter: blur(40px);
-        }
+        .diary-frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%); }
+        .diary-frame:hover { border-color: var(--text); }
+        .diary-frame:hover img { filter: grayscale(0%); }
 
     </style>
 </head>
 <body>
 
-    <div class="light-ray"></div>
-
-    <div class="hologram-card">
-        <div class="main-content">
+    <div class="hologram-frame" id="card">
+        <div class="main-info">
             <h1>AURORA LUNA</h1>
-            <p class="bio-subtitle">
+            <p class="description">
                 Chronicles of a mindful existence. Curating connections and stories. 
                 Artist. Stargazer. Reader. Not selling, just sharing the journey.
-                <br>#mindfulness #creativity #cosmicconnections
+                <br><br>
+                <span style="color:var(--text)">#creativity #cosmic #mindfulness</span>
             </p>
 
-            <div class="hexagon-grid">
-                <div class="hex n1"><img src="image_228a03.jpg"></div>
-                <div class="hex n2"><img src="image_228a20.jpg"></div>
-                <div class="hex n3"><img src="image_228a03.jpg"></div>
+            <div class="hex-container">
+                <div class="hexagon hex-1"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                <div class="hexagon hex-2"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
+                <div class="hexagon hex-3"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
                 
-                <div class="hex center">
-                    <img src="image_228a20.jpg">
-                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:white; font-size:2rem;">
+                <div class="hexagon hex-main">
+                    <img src="https://i.imgur.com/YDKnxJi.jpeg" style="opacity: 1;">
+                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; font-size:2rem; text-shadow:0 0 10px #000;">
                         <i class="fas fa-play"></i>
                     </div>
                 </div>
 
-                <div class="hex n4"><img src="image_228a03.jpg"></div>
+                <div class="hexagon hex-4"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
             </div>
 
-            <div class="player-container">
-                <div class="player-title">RESONANCE PLAYER</div>
-                <div class="controls">
-                    <i class="fas fa-play" style="color: #fff;"></i>
-                    <i class="fas fa-pause" style="color: #fff; opacity: 0.5;"></i>
-                    <div class="progress-bar"><div class="progress-inner"></div></div>
-                    <span style="font-size: 0.7rem; color: #88c9cc;">REFLECTIONS ON SILENCE</span>
+            <div class="player-box">
+                <span class="track-info">RESONANCE PLAYER | Audio Journal entry</span>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-step-backward" style="color:#555"></i>
+                    <i class="fas fa-play" style="color:#fff"></i>
+                    <i class="fas fa-step-forward" style="color:#555"></i>
+                    <div class="progress-line"><div class="progress-active"></div></div>
                 </div>
             </div>
         </div>
 
-        <div class="visual-diary">
+        <div class="diary-column">
             <div class="diary-title">VISUAL DIARY</div>
-            
-            <div class="diary-item"><img src="image_228a03.jpg"></div>
-            <div class="diary-item"><img src="image_228a20.jpg"></div>
-            <div class="diary-item"><img src="image_228a03.jpg"></div>
-            <div class="diary-item"><img src="image_228a20.jpg"></div>
+            <div class="diary-frame"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+            <div class="diary-frame"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
+            <div class="diary-frame"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+            <div class="diary-frame"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
         </div>
     </div>
 
     <script>
-        // Bloqueio de segurança padrão Gabriel
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        
-        // Efeito de movimento do mouse (parallax leve)
+        // Efeito Parallax (Inclinação com o mouse)
+        const card = document.getElementById('card');
         document.addEventListener('mousemove', (e) => {
-            const card = document.querySelector('.hologram-card');
-            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 30;
             card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
+
+        // Proteção anti-clique direito
+        document.addEventListener('contextmenu', event => event.preventDefault());
     </script>
 </body>
 </html>
