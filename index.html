@@ -3,320 +3,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Profissional Eliza Vance - All-in-One</title>
+    <title>Perfil Holográfico - Aurora Luna</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* CONFIGURAÇÕES GERAIS E CORES NEON */
         :root {
-            --primary-neon: #00d2ff;
-            --secondary-neon: #9d50bb;
-            --bg-dark: #0a0c10;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --text-main: #e0e0e0;
+            --glow-color: rgba(0, 255, 255, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --neon-border: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Segoe UI', 'Roboto', 'Inter', sans-serif;
-            margin: 0;
-            padding: 20px;
+            background: #050a0f; /* Fundo escuro profundo */
             display: flex;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Cinzel', serif; /* Fonte elegante estilo a da foto */
+            overflow-x: hidden;
         }
 
-        /* ESTRUTURA PRINCIPAL (GLASS PANEL) */
-        .container {
-            max-width: 1100px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            background: linear-gradient(135deg, #161a20 0%, #08090a 100%);
-            border-radius: 20px;
-            padding: 30px;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
-
-        /* LADO ESQUERDO: CABEÇALHO E MÚSICA */
-        .header-profile {
+        /* O PAINEL FLUTUANTE */
+        .hologram-card {
+            width: 900px;
+            height: 650px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
             position: relative;
+            display: flex;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0, 242, 254, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.05);
+            animation: float 6s ease-in-out infinite;
         }
 
-        .banner-container {
-            width: 100%;
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(2deg); }
+            50% { transform: translateY(-15px) rotateX(-2deg); }
+        }
+
+        /* LADO ESQUERDO: CONTEÚDO */
+        .main-content {
+            flex: 2;
+            padding-right: 30px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            color: #b2fefa;
+            letter-spacing: 5px;
+            text-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .bio-subtitle {
+            color: #88c9cc;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 20px 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* GRADE DE HEXÁGONOS (COLMEIA) */
+        .hexagon-grid {
+            position: relative;
             height: 250px;
-            border-radius: 15px;
-            overflow: hidden;
-            border: 1px solid var(--glass-border);
+            margin-top: 40px;
         }
 
-        .banner-img {
+        .hex {
+            position: absolute;
+            width: 100px;
+            height: 110px;
+            background: #222;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            border: 2px solid var(--glow-color);
+            transition: 0.5s;
+            overflow: hidden;
+        }
+
+        .hex img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            opacity: 0.7;
+            transition: 0.5s;
         }
 
-        .profile-avatar {
-            position: absolute;
-            bottom: -40px;
-            left: 30px;
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            border: 4px solid var(--bg-dark);
-            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
-            object-fit: cover;
-        }
+        .hex:hover { transform: scale(1.1); z-index: 10; border-color: #fff; }
+        .hex:hover img { opacity: 1; }
 
-        .info {
-            margin-top: 60px;
-            padding-left: 10px;
-        }
+        /* Posições dos Hexágonos conforme a foto */
+        .hex.center { width: 180px; height: 200px; left: 180px; top: 0; }
+        .hex.n1 { left: 70px; top: 10px; }
+        .hex.n2 { left: 10px; top: 75px; }
+        .hex.n3 { left: 70px; top: 140px; }
+        .hex.n4 { left: 370px; top: 150px; width: 80px; height: 90px; }
 
-        .info h1 {
-            font-size: 2.8rem;
-            margin: 0;
-            font-weight: 800;
-            font-style: italic;
-            letter-spacing: -1px;
-        }
-
-        .info p {
-            color: #888;
-            font-size: 1rem;
-            margin: 5px 0 20px 0;
-        }
-
-        /* PAINÉIS DE VIDRO (GLASS PANELS) */
-        .glass-panel {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
+        /* RESONANCE PLAYER */
+        .player-container {
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.4);
             border-radius: 15px;
-            padding: 20px;
-            margin-top: 25px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .section-title {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            color: var(--primary-neon);
-            border-left: 3px solid var(--primary-neon);
-            padding-left: 10px;
-        }
+        .player-title { color: #fff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
 
-        /* PLAYER DE MÚSICA */
-        .player-row {
+        .controls {
             display: flex;
             align-items: center;
-            gap: 20px;
-            margin-bottom: 20px;
+            gap: 15px;
+            margin-top: 10px;
         }
-
-        .player-controls i {
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .player-controls i:hover { color: var(--primary-neon); }
 
         .progress-bar {
             flex: 1;
-            height: 4px;
-            background: #222;
-            border-radius: 2px;
-            overflow: hidden;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            position: relative;
         }
 
-        .progress {
-            width: 45%;
+        .progress-inner {
+            width: 40%;
             height: 100%;
-            background: var(--primary-neon);
-            box-shadow: 0 0 10px var(--primary-neon);
+            background: var(--glow-color);
+            box-shadow: 0 0 10px var(--glow-color);
         }
 
-        .track-list { width: 100%; }
-        .track {
+        /* LADO DIREITO: VISUAL DIARY */
+        .visual-diary {
+            flex: 0.8;
+            border-left: 1px solid rgba(0, 255, 255, 0.1);
+            padding-left: 20px;
             display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--glass-border);
-            font-size: 0.9rem;
+            flex-direction: column;
+            gap: 15px;
         }
 
-        /* BOTÕES ESTILIZADOS */
-        .btn {
-            background: transparent;
-            border: 1px solid var(--primary-neon);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            font-weight: bold;
-            transition: 0.3s;
+        .diary-title {
+            text-align: right;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 20px;
         }
 
-        .btn:hover {
-            background: var(--primary-neon);
-            color: black;
-            box-shadow: 0 0 15px var(--primary-neon);
-        }
-
-        .btn-purple { border-color: var(--secondary-neon); }
-        .btn-purple:hover { background: var(--secondary-neon); }
-
-        /* LADO DIREITO: GALERIA E LOJA */
-        .photo-gallery {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .gallery-item {
+        .diary-item {
             width: 100%;
-            height: 160px;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 1px solid var(--glass-border);
-            transition: 0.4s;
+            height: 110px;
+            border-radius: 20px 5px 20px 5px; /* Formas irregulares como na foto */
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
         }
 
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-neon);
-        }
-
-        .gallery-item.tall {
-            grid-row: span 2;
+        .diary-item img {
+            width: 100%;
             height: 100%;
+            object-fit: cover;
         }
 
-        .bio-text {
-            font-size: 0.85rem;
-            line-height: 1.6;
-            color: #aaa;
+        /* EFEITO DE LUZ NO FUNDO */
+        .light-ray {
+            position: absolute;
+            bottom: -100px;
+            width: 100%;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.2) 0%, transparent 70%);
+            filter: blur(40px);
         }
 
-        @media (max-width: 800px) {
-            .container { grid-template-columns: 1fr; }
-        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="left-col">
-            <div class="header-profile">
-                <div class="banner-container">
-                    <img src="https://i.imgur.com/0h6IQIZ.jpeg" alt="Banner" class="banner-img">
-                </div>
-                <img src="https://i.imgur.com/YDKnxJi.jpeg" alt="Eliza Vance" class="profile-avatar">
-            </div>
+    <div class="light-ray"></div>
 
-            <div class="info">
-                <h1>ELIZA VANCE</h1>
-                <p>Artist. Producer. Dreamer. Based in London.</p>
-                <button class="btn">FOLLOW</button>
-            </div>
+    <div class="hologram-card">
+        <div class="main-content">
+            <h1>AURORA LUNA</h1>
+            <p class="bio-subtitle">
+                Chronicles of a mindful existence. Curating connections and stories. 
+                Artist. Stargazer. Reader. Not selling, just sharing the journey.
+                <br>#mindfulness #creativity #cosmicconnections
+            </p>
 
-            <div class="glass-panel">
-                <div class="section-title">Music Player</div>
-                <div class="player-row">
-                    <div class="player-controls">
-                        <i class="fas fa-play-circle fa-2x" id="playBtn"></i>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="progress"></div>
-                    </div>
-                    <i class="fas fa-volume-up"></i>
-                </div>
-                <div class="track-list">
-                    <div class="track"><span>1. Echoes of You</span> <span>3:45</span></div>
-                    <div class="track"><span>2. Stardust Drive</span> <span>4:12</span></div>
-                    <div class="track"><span>3. Midnight Sun</span> <span>2:58</span></div>
-                </div>
-                <div style="margin-top: 15px; display: flex; gap: 10px;">
-                    <button class="btn btn-purple">LISTEN ON SPOTIFY</button>
-                    <button class="btn">APPLE MUSIC</button>
-                </div>
-            </div>
-
-            <div class="glass-panel">
-                <div class="section-title">Latest Release</div>
-                <div style="display: flex; gap: 15px; align-items: center;">
-                    <img src="https://i.imgur.com/0h6IQIZ.jpeg" style="width: 80px; height: 80px; border-radius: 10px;">
-                    <div>
-                        <h4 style="margin: 0; font-size: 1.1rem;">STARDUST DRIVE</h4>
-                        <p style="margin: 5px 0; font-size: 0.8rem; color: #888;">EP • 2026</p>
-                        <button class="btn" style="padding: 5px 15px;">BUY / STREAM</button>
+            <div class="hexagon-grid">
+                <div class="hex n1"><img src="image_228a03.jpg"></div>
+                <div class="hex n2"><img src="image_228a20.jpg"></div>
+                <div class="hex n3"><img src="image_228a03.jpg"></div>
+                
+                <div class="hex center">
+                    <img src="image_228a20.jpg">
+                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:white; font-size:2rem;">
+                        <i class="fas fa-play"></i>
                     </div>
                 </div>
+
+                <div class="hex n4"><img src="image_228a03.jpg"></div>
             </div>
 
-            <div class="glass-panel">
-                <div class="section-title">Biography</div>
-                <p class="bio-text">
-                    Eliza Vance is an independent electronic artist, known for blending atmospheric soundscapes with ethereal vocals. After multiple successful EPs, she is currently developing her first full studio album.
-                </p>
-                <button class="btn" style="width: 100%;">CONTACT ME</button>
+            <div class="player-container">
+                <div class="player-title">RESONANCE PLAYER</div>
+                <div class="controls">
+                    <i class="fas fa-play" style="color: #fff;"></i>
+                    <i class="fas fa-pause" style="color: #fff; opacity: 0.5;"></i>
+                    <div class="progress-bar"><div class="progress-inner"></div></div>
+                    <span style="font-size: 0.7rem; color: #88c9cc;">REFLECTIONS ON SILENCE</span>
+                </div>
             </div>
         </div>
 
-        <div class="right-col">
-            <div class="section-title">Photo Gallery</div>
-            <div class="photo-gallery">
-                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item tall" alt="Foto 1">
-                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gallery-item" alt="Foto 2">
-                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item" alt="Foto 3">
-                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gallery-item" alt="Foto 4">
-                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item" alt="Foto 5">
-            </div>
-
-            <div class="glass-panel" style="margin-top: 25px;">
-                <div class="section-title">Concerts & Events</div>
-                <div class="track-list">
-                    <div class="track"><span>London - Nov 12</span> <button class="btn" style="padding: 5px 10px; font-size: 0.7rem;">TICKETS</button></div>
-                    <div class="track"><span>Paris - Nov 20</span> <button class="btn" style="padding: 5px 10px; font-size: 0.7rem;">TICKETS</button></div>
-                    <div class="track"><span>Berlin - Dec 05</span> <button class="btn" style="padding: 5px 10px; font-size: 0.7rem;">TICKETS</button></div>
-                </div>
-            </div>
-
-            <div class="glass-panel">
-                <div class="section-title">Merch Store</div>
-                <div style="display: flex; gap: 10px;">
-                    <img src="https://i.imgur.com/0h6IQIZ.jpeg" style="width: 50%; border-radius: 10px; border: 1px solid var(--glass-border);">
-                    <img src="https://i.imgur.com/YDKnxJi.jpeg" style="width: 50%; border-radius: 10px; border: 1px solid var(--glass-border);">
-                </div>
-                <button class="btn" style="width: 100%; margin-top: 15px;">SHOP NOW</button>
-            </div>
+        <div class="visual-diary">
+            <div class="diary-title">VISUAL DIARY</div>
+            
+            <div class="diary-item"><img src="image_228a03.jpg"></div>
+            <div class="diary-item"><img src="image_228a20.jpg"></div>
+            <div class="diary-item"><img src="image_228a03.jpg"></div>
+            <div class="diary-item"><img src="image_228a20.jpg"></div>
         </div>
     </div>
 
     <script>
-        // Efeito simples de play/pause no player
-        const playBtn = document.getElementById('playBtn');
-        let isPlaying = false;
-
-        playBtn.addEventListener('click', () => {
-            isPlaying = !isPlaying;
-            if(isPlaying) {
-                playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
-                playBtn.style.color = '#9d50bb'; // Muda para Roxo ao tocar
-            } else {
-                playBtn.classList.replace('fa-pause-circle', 'fa-play-circle');
-                playBtn.style.color = '#fff'; // Volta para branco ao pausar
-            }
+        // Bloqueio de segurança padrão Gabriel
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        
+        // Efeito de movimento do mouse (parallax leve)
+        document.addEventListener('mousemove', (e) => {
+            const card = document.querySelector('.hologram-card');
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
-
-        // Bloqueio de clique direito para proteção (opcional, comum em perfis artísticos)
-        document.addEventListener('contextmenu', event => event.preventDefault());
     </script>
 </body>
 </html>
