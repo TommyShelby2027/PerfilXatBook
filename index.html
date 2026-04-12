@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Profissional - Glassmorphism</title>
+    <title>Perfil Profissional - Gabriel Design</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
@@ -14,10 +14,11 @@
             --glass-border: rgba(255, 255, 255, 0.1);
         }
 
-        /* Bloqueio de Seleção */
+        /* Bloqueio de Seleção e Segurança */
         * {
             user-select: none;
             -webkit-user-drag: none;
+            box-sizing: border-box;
         }
 
         body {
@@ -41,7 +42,6 @@
             background-image: url('https://i.imgur.com/4kRbv63.gif');
             background-size: cover;
             background-position: center;
-            background-repeat: no-repeat;
             z-index: -2;
         }
 
@@ -51,7 +51,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
-            background: rgba(26, 26, 26, 0.8);
+            background: rgba(26, 26, 26, 0.85);
             backdrop-filter: blur(15px);
             padding: 40px;
             border-radius: 20px;
@@ -90,6 +90,7 @@
         }
 
         .info h1 { font-size: 2.5rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .info .user-id { color: var(--primary); font-weight: bold; margin-top: 5px; font-size: 1.1rem; letter-spacing: 1px; }
         .info p { color: #aaa; margin: 5px 0; }
 
         .glass-panel {
@@ -128,24 +129,24 @@
         .track-list {
             list-style: none;
             padding: 0;
-            font-size: 0.9rem;
-            max-height: 150px;
+            font-size: 0.85rem;
+            max-height: 120px;
             overflow-y: auto;
         }
 
         .track-item {
             display: flex;
             justify-content: space-between;
-            padding: 10px;
+            padding: 8px 10px;
             border-bottom: 1px solid var(--glass-border);
             cursor: pointer;
             transition: 0.2s;
         }
 
         .track-item:hover { background: rgba(255,255,255,0.05); }
-        .track-item.active { color: var(--primary); font-weight: bold; }
+        .track-item.active { color: var(--primary); background: rgba(0, 210, 255, 0.1); font-weight: bold; }
 
-        /* Galeria */
+        /* Galeria e Zoom */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -158,36 +159,54 @@
             height: 120px;
             border-radius: 8px;
             object-fit: cover;
-            transition: transform 0.3s;
+            cursor: zoom-in;
+            transition: 0.3s;
             border: 1px solid var(--glass-border);
         }
 
-        .gallery-item:hover {
-            transform: scale(1.05);
-            border-color: var(--primary);
+        .gallery-item:hover { transform: scale(1.05); border-color: var(--primary); }
+
+        /* Modal Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0,210,255,0.3);
         }
 
         .btn {
             background: transparent;
             border: 1px solid var(--primary);
             color: #fff;
-            padding: 8px 20px;
+            padding: 10px 20px;
             border-radius: 20px;
             cursor: pointer;
             transition: 0.3s;
             font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
         }
 
         .btn:hover { background: var(--primary); color: #000; }
-        .btn-purple { border-color: var(--secondary); }
-        .btn-purple:hover { background: var(--secondary); }
 
-        h3 {
-            border-left: 4px solid var(--primary);
-            padding-left: 10px;
-            text-transform: uppercase;
-            font-size: 1.1rem;
-        }
+        h3 { border-left: 4px solid var(--primary); padding-left: 10px; text-transform: uppercase; font-size: 1.1rem; }
 
         /* Alerta de Segurança */
         #security-alert {
@@ -200,12 +219,10 @@
             padding: 15px 30px;
             border-radius: 10px;
             border: 1px solid var(--primary);
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
             transition: bottom 0.5s ease;
-            z-index: 9999;
+            z-index: 99999;
             font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         @media (max-width: 800px) { .container { grid-template-columns: 1fr; } }
@@ -218,18 +235,18 @@
     <div class="container">
         <div class="left-col">
             <div class="header-profile">
-                <img src="https://xatimg.com/image/OKC3yZIvI1QV.png" alt="Banner" class="banner-top">
-                <img src="https://i.imgur.com/0h6IQIZ.jpeg" alt="Profile" class="profile-pic">
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" alt="Banner" class="banner-top">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" alt="Perfil" class="profile-pic">
             </div>
 
             <div class="info">
                 <h1>GABRIEL DESIGN</h1>
-                <p>Digital Designer • Front-end Developer • Creative Mind</p>
-                <button class="btn">FOLLOW</button>
+                <div class="user-id">ID: 123456</div>
+                <p>Designer Digital • Desenvolvedor Front-end • Mente Criativa</p>
             </div>
 
             <div class="glass-panel">
-                <h3>Music Player</h3>
+                <h3>Reprodutor de Música</h3>
                 <div class="player-controls">
                     <i class="fas fa-step-backward" id="prevBtn" style="cursor:pointer"></i>
                     <i class="fas fa-play-circle fa-2x" id="playBtn" style="cursor:pointer"></i>
@@ -246,25 +263,29 @@
         </div>
 
         <div class="right-col">
-            <h3>Photo Gallery</h3>
+            <h3>Galeria de Fotos</h3>
             <div class="gallery-grid">
-                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item" alt="Galeria 1">
-                <img src="https://i.imgur.com/LSZOs8Q.jpeg" class="gallery-item" alt="Galeria 2">
-                <img src="https://i.imgur.com/BGULIuI.jpeg" class="gallery-item" alt="Galeria 3">
-                <img src="https://i.imgur.com/HCn75BA.jpeg" class="gallery-item" alt="Galeria 4">
-                <img src="https://i.imgur.com/QvXRzEF.jpeg" class="gallery-item" alt="Galeria 5">
-                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gallery-item" alt="Galeria 6">
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item" alt="Galeria 1" onclick="openLightbox(this.src)">
+                <img src="https://i.imgur.com/LSZOs8Q.jpeg" class="gallery-item" alt="Galeria 2" onclick="openLightbox(this.src)">
+                <img src="https://i.imgur.com/BGULIuI.jpeg" class="gallery-item" alt="Galeria 3" onclick="openLightbox(this.src)">
+                <img src="https://i.imgur.com/HCn75BA.jpeg" class="gallery-item" alt="Galeria 4" onclick="openLightbox(this.src)">
+                <img src="https://i.imgur.com/QvXRzEF.jpeg" class="gallery-item" alt="Galeria 5" onclick="openLightbox(this.src)">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gallery-item" alt="Galeria 6" onclick="openLightbox(this.src)">
             </div>
 
             <div class="glass-panel">
-                <h3>Biography</h3>
+                <h3>Biografia</h3>
                 <p style="font-size: 0.85rem; line-height: 1.6; color: #ccc;">
                     Especialista em criação de conteúdo customizado para plataformas digitais. 
                     Focado em UI/UX com estética futurista, transformando ideias em experiências visuais únicas através de código limpo e design inovador.
                 </p>
-                <button class="btn" style="width: 100%;">CONTACT ME</button>
+                <a href="https://xat.com/tuga" target="_blank" class="btn" style="width: 100%;">ENTRE EM CONTATO</a>
             </div>
         </div>
+    </div>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img src="" id="lightboxImg">
     </div>
 
     <div id="security-alert">Copyright - Acesso Proibido</div>
@@ -275,17 +296,17 @@
             { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
             { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
             { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
-            { name: "The Sound of Silence – Rising", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
+            { name: "The Sound of Silence – Rising to the Night", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
             { name: "Desireless - Voyage Voyage", url: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
         ];
 
         let currentTrackIndex = 0;
-        const audio = new Audio(playlist[currentTrackIndex].url);
+        let audio = new Audio(playlist[currentTrackIndex].url);
         const playBtn = document.getElementById('playBtn');
         const progressLine = document.getElementById('progressLine');
         const playlistContainer = document.getElementById('playlistItems');
 
-        // Renderizar Playlist
+        // Renderizar a lista de músicas
         playlist.forEach((track, index) => {
             const div = document.createElement('div');
             div.className = `track-item ${index === 0 ? 'active' : ''}`;
@@ -295,49 +316,58 @@
         });
 
         function loadTrack(index) {
-            currentTrackIndex = index;
-            audio.src = playlist[index].url;
-            playTrack();
-            updatePlaylistUI();
-        }
-
-        function playTrack() {
-            audio.play();
-            playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
-            playBtn.style.color = '#00d2ff';
-        }
-
-        function pauseTrack() {
             audio.pause();
-            playBtn.classList.replace('fa-pause-circle', 'fa-play-circle');
-            playBtn.style.color = '#fff';
+            currentTrackIndex = index;
+            audio = new Audio(playlist[index].url);
+            audio.play();
+            updatePlaylistUI();
+            setupAudioEvents();
         }
 
-        playBtn.onclick = () => audio.paused ? playTrack() : pauseTrack();
+        function setupAudioEvents() {
+            audio.ontimeupdate = () => {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressLine.style.width = percent + '%';
+            };
+            audio.onended = () => {
+                currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+                loadTrack(currentTrackIndex);
+            };
+        }
+        setupAudioEvents();
 
-        // Próxima música automática
-        audio.onended = () => {
-            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-            loadTrack(currentTrackIndex);
+        playBtn.onclick = () => {
+            if(audio.paused) {
+                audio.play();
+                playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
+            } else {
+                audio.pause();
+                playBtn.classList.replace('fa-pause-circle', 'fa-play-circle');
+            }
         };
+
+        // Controles de Próximo/Anterior
+        document.getElementById('nextBtn').onclick = () => loadTrack((currentTrackIndex + 1) % playlist.length);
+        document.getElementById('prevBtn').onclick = () => loadTrack((currentTrackIndex - 1 + playlist.length) % playlist.length);
 
         // Controles de Volume
         document.getElementById('volDown').onclick = () => { if(audio.volume > 0.1) audio.volume -= 0.1; };
         document.getElementById('volUp').onclick = () => { if(audio.volume < 0.9) audio.volume += 0.1; };
 
-        // Barra de progresso
-        audio.ontimeupdate = () => {
-            const percent = (audio.currentTime / audio.duration) * 100;
-            progressLine.style.width = percent + '%';
-        };
-
         function updatePlaylistUI() {
             document.querySelectorAll('.track-item').forEach((el, i) => {
                 el.classList.toggle('active', i === currentTrackIndex);
             });
+            playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
         }
 
-        // --- TRAVAS DE SEGURANÇA ---
+        // --- SISTEMA DE LIGHTBOX (ZOOM) ---
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        // --- TRAVAS DE SEGURANÇA E ALERTAS ---
         const alertBox = document.getElementById('security-alert');
         
         function showAlert() {
@@ -345,13 +375,13 @@
             setTimeout(() => { alertBox.style.bottom = '-100px'; }, 2000);
         }
 
-        // Bloqueio Botão Direito
+        // Bloqueio de Clique Direito
         document.addEventListener('contextmenu', e => {
             e.preventDefault();
             showAlert();
         });
 
-        // Bloqueio Ctrl+U, Ctrl+S, F12
+        // Bloqueio de Atalhos (Ctrl+U, Ctrl+S, F12)
         document.addEventListener('keydown', e => {
             if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
                 e.preventDefault();
@@ -370,7 +400,6 @@
                 showAlert();
             }
         });
-
     </script>
 </body>
 </html>
