@@ -14,6 +14,12 @@
             --glass-border: rgba(255, 255, 255, 0.1);
         }
 
+        /* Bloqueio de Seleção */
+        * {
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: #fff;
@@ -22,6 +28,21 @@
             display: flex;
             justify-content: center;
             padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Fundo Animado */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('https://i.imgur.com/4kRbv63.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
         }
 
         .container {
@@ -30,13 +51,14 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
-            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(15px);
             padding: 40px;
             border-radius: 20px;
             border: 1px solid var(--glass-border);
+            z-index: 1;
         }
 
-        /* Lado Esquerdo */
         .header-profile {
             position: relative;
             margin-bottom: 40px;
@@ -70,7 +92,6 @@
         .info h1 { font-size: 2.5rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
         .info p { color: #aaa; margin: 5px 0; }
 
-        /* Music Player */
         .glass-panel {
             background: var(--glass);
             backdrop-filter: blur(10px);
@@ -80,6 +101,7 @@
             margin-top: 25px;
         }
 
+        /* Music Player */
         .player-controls {
             display: flex;
             align-items: center;
@@ -93,10 +115,11 @@
             background: #333;
             border-radius: 5px;
             overflow: hidden;
+            cursor: pointer;
         }
 
         .progress {
-            width: 45%;
+            width: 0%;
             height: 100%;
             background: var(--primary);
             box-shadow: 0 0 10px var(--primary);
@@ -106,16 +129,23 @@
             list-style: none;
             padding: 0;
             font-size: 0.9rem;
+            max-height: 150px;
+            overflow-y: auto;
         }
 
         .track-item {
             display: flex;
             justify-content: space-between;
-            padding: 10px 0;
+            padding: 10px;
             border-bottom: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        /* Lado Direito - Galeria */
+        .track-item:hover { background: rgba(255,255,255,0.05); }
+        .track-item.active { color: var(--primary); font-weight: bold; }
+
+        /* Galeria */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -137,12 +167,6 @@
             border-color: var(--primary);
         }
 
-        .gallery-item.large {
-            grid-column: span 2;
-            height: 150px;
-        }
-
-        /* Botões Estilizados */
         .btn {
             background: transparent;
             border: 1px solid var(--primary);
@@ -154,11 +178,7 @@
             font-weight: bold;
         }
 
-        .btn:hover {
-            background: var(--primary);
-            color: #000;
-        }
-
+        .btn:hover { background: var(--primary); color: #000; }
         .btn-purple { border-color: var(--secondary); }
         .btn-purple:hover { background: var(--secondary); }
 
@@ -169,18 +189,37 @@
             font-size: 1.1rem;
         }
 
-        @media (max-width: 800px) {
-            .container { grid-template-columns: 1fr; }
+        /* Alerta de Segurança */
+        #security-alert {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            transition: bottom 0.5s ease;
+            z-index: 9999;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
+
+        @media (max-width: 800px) { .container { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
+    <div class="bg-glow"></div>
+
     <div class="container">
         <div class="left-col">
             <div class="header-profile">
-                <img src="0h6IQIZ.jpeg" alt="Banner" class="banner-top">
-                <img src="YDKnxJi.jpeg" alt="Profile" class="profile-pic">
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" alt="Banner" class="banner-top">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" alt="Profile" class="profile-pic">
             </div>
 
             <div class="info">
@@ -192,34 +231,29 @@
             <div class="glass-panel">
                 <h3>Music Player</h3>
                 <div class="player-controls">
-                    <i class="fas fa-step-backward"></i>
-                    <i class="fas fa-play-circle fa-2x" id="playBtn"></i>
-                    <i class="fas fa-step-forward"></i>
-                    <div class="progress-bar">
-                        <div class="progress"></div>
+                    <i class="fas fa-step-backward" id="prevBtn" style="cursor:pointer"></i>
+                    <i class="fas fa-play-circle fa-2x" id="playBtn" style="cursor:pointer"></i>
+                    <i class="fas fa-step-forward" id="nextBtn" style="cursor:pointer"></i>
+                    <div class="progress-bar" id="progressContainer">
+                        <div class="progress" id="progressLine"></div>
                     </div>
-                    <i class="fas fa-volume-up"></i>
+                    <i class="fas fa-volume-down" id="volDown" style="cursor:pointer" title="Diminuir Volume"></i>
+                    <i class="fas fa-volume-up" id="volUp" style="cursor:pointer" title="Aumentar Volume"></i>
                 </div>
-                <div class="track-list">
-                    <div class="track-item"><span>1. Digital Dreams</span> <span>03:45</span></div>
-                    <div class="track-item"><span>2. Neon Horizons</span> <span>04:12</span></div>
-                    <div class="track-item"><span>3. Cyberpunk Night</span> <span>02:58</span></div>
-                </div>
-                <div style="margin-top: 15px; display: flex; gap: 10px;">
-                    <button class="btn btn-purple">SPOTIFY</button>
-                    <button class="btn">APPLE MUSIC</button>
-                </div>
+                <div class="track-list" id="playlistItems">
+                    </div>
             </div>
         </div>
 
         <div class="right-col">
             <h3>Photo Gallery</h3>
             <div class="gallery-grid">
-                <img src="0h6IQIZ.jpeg" class="gallery-item" alt="Galeria 1">
-                <img src="YDKnxJi.jpeg" class="gallery-item" alt="Galeria 2">
-                <img src="0h6IQIZ.jpeg" class="gallery-item" alt="Galeria 3">
-                <img src="0h6IQIZ.jpeg" class="gallery-item large" alt="Galeria 4">
-                <img src="YDKnxJi.jpeg" class="gallery-item" alt="Galeria 5">
+                <img src="https://i.imgur.com/YDKnxJi.jpeg" class="gallery-item" alt="Galeria 1">
+                <img src="https://i.imgur.com/LSZOs8Q.jpeg" class="gallery-item" alt="Galeria 2">
+                <img src="https://i.imgur.com/BGULIuI.jpeg" class="gallery-item" alt="Galeria 3">
+                <img src="https://i.imgur.com/HCn75BA.jpeg" class="gallery-item" alt="Galeria 4">
+                <img src="https://i.imgur.com/QvXRzEF.jpeg" class="gallery-item" alt="Galeria 5">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gallery-item" alt="Galeria 6">
             </div>
 
             <div class="glass-panel">
@@ -230,35 +264,113 @@
                 </p>
                 <button class="btn" style="width: 100%;">CONTACT ME</button>
             </div>
-
-            <div class="glass-panel" style="margin-top: 20px;">
-                <h3>Status & Events</h3>
-                <div class="track-list">
-                    <div class="track-item"><span>New Project Launch</span> <span style="color: var(--primary);">GET INFO</span></div>
-                    <div class="track-item"><span>Community Meetup</span> <span style="color: var(--primary);">JOIN</span></div>
-                </div>
-            </div>
         </div>
     </div>
 
-    <script>
-        // Efeito simples de play/pause no player
-        const playBtn = document.getElementById('playBtn');
-        let isPlaying = false;
+    <div id="security-alert">Copyright - Acesso Proibido</div>
 
-        playBtn.addEventListener('click', () => {
-            isPlaying = !isPlaying;
-            if(isPlaying) {
-                playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
-                playBtn.style.color = '#00d2ff';
-            } else {
-                playBtn.classList.replace('fa-pause-circle', 'fa-play-circle');
-                playBtn.style.color = '#fff';
+    <script>
+        // --- CONFIGURAÇÃO DA PLAYLIST ---
+        const playlist = [
+            { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
+            { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
+            { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
+            { name: "The Sound of Silence – Rising", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
+            { name: "Desireless - Voyage Voyage", url: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
+        ];
+
+        let currentTrackIndex = 0;
+        const audio = new Audio(playlist[currentTrackIndex].url);
+        const playBtn = document.getElementById('playBtn');
+        const progressLine = document.getElementById('progressLine');
+        const playlistContainer = document.getElementById('playlistItems');
+
+        // Renderizar Playlist
+        playlist.forEach((track, index) => {
+            const div = document.createElement('div');
+            div.className = `track-item ${index === 0 ? 'active' : ''}`;
+            div.innerHTML = `<span>${index + 1}. ${track.name}</span>`;
+            div.onclick = () => loadTrack(index);
+            playlistContainer.appendChild(div);
+        });
+
+        function loadTrack(index) {
+            currentTrackIndex = index;
+            audio.src = playlist[index].url;
+            playTrack();
+            updatePlaylistUI();
+        }
+
+        function playTrack() {
+            audio.play();
+            playBtn.classList.replace('fa-play-circle', 'fa-pause-circle');
+            playBtn.style.color = '#00d2ff';
+        }
+
+        function pauseTrack() {
+            audio.pause();
+            playBtn.classList.replace('fa-pause-circle', 'fa-play-circle');
+            playBtn.style.color = '#fff';
+        }
+
+        playBtn.onclick = () => audio.paused ? playTrack() : pauseTrack();
+
+        // Próxima música automática
+        audio.onended = () => {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+            loadTrack(currentTrackIndex);
+        };
+
+        // Controles de Volume
+        document.getElementById('volDown').onclick = () => { if(audio.volume > 0.1) audio.volume -= 0.1; };
+        document.getElementById('volUp').onclick = () => { if(audio.volume < 0.9) audio.volume += 0.1; };
+
+        // Barra de progresso
+        audio.ontimeupdate = () => {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressLine.style.width = percent + '%';
+        };
+
+        function updatePlaylistUI() {
+            document.querySelectorAll('.track-item').forEach((el, i) => {
+                el.classList.toggle('active', i === currentTrackIndex);
+            });
+        }
+
+        // --- TRAVAS DE SEGURANÇA ---
+        const alertBox = document.getElementById('security-alert');
+        
+        function showAlert() {
+            alertBox.style.bottom = '30px';
+            setTimeout(() => { alertBox.style.bottom = '-100px'; }, 2000);
+        }
+
+        // Bloqueio Botão Direito
+        document.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            showAlert();
+        });
+
+        // Bloqueio Ctrl+U, Ctrl+S, F12
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
+                e.preventDefault();
+                showAlert();
+            }
+            if (e.key === 'F12') {
+                e.preventDefault();
+                showAlert();
             }
         });
 
-        // Bloqueio de clique direito para proteção (opcional, como você costuma usar)
-        document.addEventListener('contextmenu', event => event.preventDefault());
+        // Bloqueio de Arrastar Imagens
+        document.addEventListener('dragstart', e => {
+            if (e.target.nodeName === 'IMG') {
+                e.preventDefault();
+                showAlert();
+            }
+        });
+
     </script>
 </body>
 </html>
