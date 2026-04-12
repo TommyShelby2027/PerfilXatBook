@@ -67,6 +67,9 @@
 
         .submenu { display: none; flex-direction: column; gap: 5px; padding: 10px; background: rgba(0, 0, 0, 0.5); border-radius: 8px; margin-bottom: 10px; }
         .btn-sub { font-size: 13px; padding: 8px; background: rgba(0, 217, 255, 0.1); border: 1px solid rgba(0, 217, 255, 0.3); color: white; border-radius: 5px; text-decoration: none; text-align: center; }
+        
+        .info-perfil { font-size: 14px; color: #e0e0e0; text-align: left; line-height: 1.6; padding: 5px; }
+        .info-perfil b { color: #00d9ff; }
 
         /* --- GALERIA E ZOOM --- */
         .gallery-container { display: none; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
@@ -124,6 +127,17 @@
             
             <div class="box">
                 <button class="btn" onclick="voltarInicio()">Início</button>
+                
+                <button class="btn" onclick="togglePerfil()">Perfil</button>
+                <div id="menuPerfil" class="submenu">
+                    <div class="info-perfil">
+                        <b>Idade:</b> 20<br>
+                        <b>Signo:</b> Peixes<br>
+                        <b>País:</b> Brasil<br>
+                        <b>Idioma:</b> Português - Espanhol
+                    </div>
+                </div>
+
                 <button class="btn primary" onclick="abrirModal('modalAmigo')">Adicionar Amigo</button>
                 <button class="btn" onclick="toggleGallery()">Minhas Fotos</button>
                 <button class="btn" onclick="toggleComunidade()">Comunidades xat</button>
@@ -203,6 +217,7 @@
         function fecharModal(id) { document.getElementById(id).style.display = 'none'; }
         function toggleGallery() { const g = document.getElementById('galeriaDireita'); g.style.display = (g.style.display==='grid'?'none':'grid'); }
         function toggleComunidade() { const m = document.getElementById('menuComunidade'); m.style.display = (m.style.display==='flex'?'none':'flex'); }
+        function togglePerfil() { const p = document.getElementById('menuPerfil'); p.style.display = (p.style.display==='flex'?'none':'flex'); }
         function voltarInicio() { document.getElementById('galeriaDireita').style.display='none'; window.scrollTo(0,0); }
         function openZoom(el) { document.getElementById('imgZoomed').src = el.style.backgroundImage.slice(5, -2); document.getElementById('zoomOverlay').style.display = 'flex'; }
         function openZoomManual(url) { document.getElementById('imgZoomed').src = url; document.getElementById('zoomOverlay').style.display = 'flex'; }
