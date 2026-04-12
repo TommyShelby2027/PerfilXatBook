@@ -13,6 +13,15 @@
             --transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        /* TRAVAS DE SEGURANÇA CSS */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
         body {
             background: #03070a;
             display: flex;
@@ -23,6 +32,20 @@
             font-family: 'Segoe UI', sans-serif;
             overflow: hidden;
             perspective: 1200px;
+        }
+
+        /* FUNDO ANIMADO */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('https://i.imgur.com/4kRbv63.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
         }
 
         /* PAINEL PRINCIPAL */
@@ -42,156 +65,80 @@
             overflow: hidden;
         }
 
-        /* ESTADOS DE VISIBILIDADE */
         .view {
             position: absolute;
-            top: 40px;
-            left: 40px;
-            right: 40px;
-            bottom: 40px;
+            top: 40px; left: 40px; right: 40px; bottom: 40px;
             transition: var(--transition);
-            display: flex;
-            gap: 30px;
+            display: flex; gap: 30px;
         }
 
-        .hidden {
-            opacity: 0;
-            transform: scale(0.9) translateZ(-100px);
-            pointer-events: none;
-        }
+        .hidden { opacity: 0; transform: scale(0.9) translateZ(-100px); pointer-events: none; }
+        .active { opacity: 1; transform: scale(1) translateZ(0); pointer-events: auto; }
 
-        .active {
-            opacity: 1;
-            transform: scale(1) translateZ(0);
-            pointer-events: auto;
-        }
-
-        /* VIEW 1: COLMEIA (HOME) */
-        .home-left { flex: 2; display: flex; flex-direction: column; }
-        .hex-grid { position: relative; height: 250px; margin-top: 20px; }
-        .hexagon {
-            position: absolute; width: 100px; height: 110px;
-            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-            border: 2px solid var(--glow); overflow: hidden; cursor: zoom-in; transition: 0.3s;
-        }
-        .hexagon img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
-        .hexagon:hover { border-color: #fff; transform: scale(1.05); }
-
-        .hex-main { width: 170px; height: 190px; left: 180px; top: 10px; cursor: pointer; border-width: 3px; }
-        .hex-1 { left: 80px; top: 20px; } .hex-2 { left: 20px; top: 90px; }
-        .hex-3 { left: 80px; top: 160px; } .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
-
-        /* BANNER ANIMADO DIGITANDO (GRANDE) */
+        /* BANNER DIGITANDO */
         #xatspace-welcome {
-            font-size: 2.2rem; /* Letras grandes para preencher */
+            font-size: 2.2rem;
             color: var(--text);
             text-transform: uppercase;
             letter-spacing: 4px;
             margin-top: 40px;
-            margin-bottom: 0;
-            border-right: 4px solid var(--glow); /* O "cursor" piscando */
-            padding-right: 8px;
-            text-shadow: 0 0 15px var(--glow); /* Efeito neon */
+            border-right: 4px solid var(--glow);
+            text-shadow: 0 0 15px var(--glow);
             white-space: nowrap;
             overflow: hidden;
             display: inline-block;
-            align-self: flex-start;
             animation: blink-caret 0.8s step-end infinite;
         }
 
-        @keyframes blink-caret {
-            from, to { border-color: transparent; }
-            50% { border-color: var(--glow); }
-        }
+        @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: var(--glow); } }
 
-        /* GALERIA LATERAL (5 FOTOS) */
-        .gallery-container {
-            flex: 0.8; 
-            border-left: 1px solid rgba(0,255,255,0.1); 
-            padding-left: 20px; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 10px;
-            height: 100%;
-        }
+        /* GALERIA */
+        .gallery-container { flex: 0.8; border-left: 1px solid rgba(0,255,255,0.1); padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .gallery-item { height: 85px; border-radius: 10px; overflow: hidden; border: 1px solid var(--glass); cursor: pointer; transition: 0.4s; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.4s; }
+        .gallery-item:hover { border-color: var(--text); box-shadow: 0 0 15px var(--glow); transform: translateX(-5px); }
+        .gallery-item:hover img { opacity: 1; transform: scale(1.1); }
 
-        .gallery-item {
-            height: 85px; 
-            border-radius: 10px; 
-            overflow: hidden; 
-            border: 1px solid var(--glass);
-            cursor: pointer;
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.7;
-            transition: 0.4s;
-        }
-
-        .gallery-item:hover {
-            border-color: var(--text);
-            box-shadow: 0 0 15px var(--glow);
-            transform: translateX(-5px);
-        }
-
-        .gallery-item:hover img {
-            opacity: 1;
-            transform: scale(1.1);
-        }
-
-        /* VIEW 2: PERFIL DETALHADO */
-        .profile-photo-area {
-            flex: 1; display: flex; flex-direction: column; align-items: center;
-            border-right: 1px solid rgba(0, 255, 255, 0.1); padding-right: 20px;
-        }
-        .large-hex {
-            width: 200px; height: 220px;
-            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-            border: 3px solid var(--text); box-shadow: 0 0 30px var(--glow);
-        }
-        .large-hex img { width: 100%; height: 100%; object-fit: cover; }
-
-        .details-area { flex: 1.5; padding-left: 20px; }
-        .info-box { margin-bottom: 20px; }
-        .label { font-size: 0.7rem; color: #55a; text-transform: uppercase; letter-spacing: 2px; }
-        .value { font-size: 1.3rem; color: #fff; margin-bottom: 10px; }
-
-        /* PLAYER HOLOGRÁFICO */
+        /* PLAYER E CONTROLES */
         .holo-player {
-            background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,255,0.2);
             border-radius: 15px; padding: 15px; margin-top: 20px;
             display: none; animation: slideUp 0.4s ease-out forwards;
         }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .volume-ctrl { width: 80px; accent-color: var(--text); cursor: pointer; }
 
-        /* BOTÕES */
-        .btn-holo {
-            background: transparent; border: 1px solid var(--glow); color: var(--text);
-            padding: 10px 25px; border-radius: 20px; cursor: pointer; text-transform: uppercase;
-            font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s; margin-top: 10px;
+        /* ALERTA DE SEGURANÇA */
+        #security-alert {
+            position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%);
+            background: rgba(0, 255, 255, 0.15); backdrop-filter: blur(10px);
+            border: 1px solid var(--text); color: var(--text); padding: 15px 40px;
+            border-radius: 50px; font-weight: bold; letter-spacing: 2px;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10000; box-shadow: 0 0 20px var(--glow);
         }
-        .btn-holo:hover { background: var(--glow); color: #000; box-shadow: 0 0 20px var(--glow); }
 
-        /* LIGHTBOX */
-        #lightbox {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center;
-            z-index: 9999; backdrop-filter: blur(15px); cursor: zoom-out;
+        .hexagon { cursor: pointer; transition: 0.3s; }
+        .hex-grid { position: relative; height: 250px; margin-top: 20px; }
+        .hexagon {
+            position: absolute; width: 100px; height: 110px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            border: 2px solid var(--glow); overflow: hidden;
         }
-        #lightbox img { max-width: 80%; max-height: 80%; border: 2px solid var(--text); border-radius: 10px; }
-
+        .hexagon img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+        .hex-main { width: 170px; height: 190px; left: 180px; top: 10px; border-width: 3px; }
+        .hex-1 { left: 80px; top: 20px; } .hex-2 { left: 20px; top: 90px; }
+        .hex-3 { left: 80px; top: 160px; } .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
-    <div id="lightbox" onclick="this.style.display='none'"><img id="zoom-img"></div>
+    <div class="bg-glow"></div>
+    <div id="security-alert">Copyright - Acesso Proibido</div>
+    <div id="lightbox" onclick="this.style.display='none'" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:none; justify-content:center; align-items:center; z-index:9999; backdrop-filter:blur(15px); cursor:zoom-out;">
+        <img id="zoom-img" style="max-width:80%; max-height:80%; border:2px solid var(--text); border-radius:10px;">
+    </div>
 
     <div class="hologram-frame" id="card">
-        
         <div class="view active" id="view-home">
             <div class="home-left">
                 <h1 style="color: var(--text); font-size: 3rem; margin: 0; letter-spacing: 5px;">AURORA LUNA</h1>
@@ -202,7 +149,7 @@
                     <div class="hexagon hex-2" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
                     <div class="hexagon hex-3" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
                     
-                    <div class="hexagon hex-main" onclick="changeView('view-profile')">
+                    <div class="hexagon hex-main" onclick="accessProfile()">
                         <img src="https://i.imgur.com/YDKnxJi.jpeg" style="opacity: 1;">
                         <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; font-size:2.5rem; text-shadow: 0 0 15px var(--glow);">
                             <i class="fas fa-fingerprint"></i>
@@ -211,119 +158,134 @@
 
                     <div class="hexagon hex-4" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
                 </div>
-
                 <h1 id="xatspace-welcome"></h1>
             </div>
 
             <div class="gallery-container">
                 <div style="color: var(--text); font-size: 0.8rem; text-align: right; letter-spacing: 2px; margin-bottom: 5px;">GALERIA DE FOTOS</div>
-                
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')">
-                    <img src="https://i.imgur.com/0h6IQIZ.jpeg">
-                </div>
-                
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')">
-                    <img src="https://i.imgur.com/YDKnxJi.jpeg">
-                </div>
-                
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')">
-                    <img src="https://i.imgur.com/0h6IQIZ.jpeg">
-                </div>
-
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')">
-                    <img src="https://i.imgur.com/YDKnxJi.jpeg">
-                </div>
-
-                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')">
-                    <img src="https://i.imgur.com/0h6IQIZ.jpeg">
-                </div>
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
             </div>
         </div>
 
         <div class="view hidden" id="view-profile">
-            <div class="profile-photo-area">
-                <div class="large-hex"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
-                <h2 style="margin: 15px 0 5px 0; color: #fff;">AURORA LUNA</h2>
-                <button class="btn-holo" onclick="changeView('view-home')" style="border-color: #555; font-size: 0.6rem;"> <i class="fas fa-chevron-left"></i> Voltar</button>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; border-right:1px solid rgba(0,255,255,0.1); padding-right:20px;">
+                <div style="width:200px; height:220px; clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); border:3px solid var(--text); box-shadow:0 0 30px var(--glow);">
+                    <img src="https://i.imgur.com/YDKnxJi.jpeg" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <h2 style="margin:15px 0 5px 0; color:#fff;">AURORA LUNA</h2>
+                <button onclick="changeView('view-home')" style="background:transparent; border:1px solid #555; color:var(--text); padding:5px 15px; border-radius:20px; cursor:pointer; font-size:0.6rem;"><i class="fas fa-chevron-left"></i> Voltar</button>
             </div>
 
-            <div class="details-area">
-                <div class="info-box">
-                    <div class="label">Idade Estelar</div>
-                    <div class="value">24 Ciclos</div>
-                    <div class="label">Sobre Mim</div>
-                    <p style="color: #88c9cc; font-size: 0.85rem; line-height: 1.5;">Viajante do tempo-espaço em busca de conexões visuais. Artista digital especializada em interfaces que não deveriam existir.</p>
+            <div style="flex:1.5; padding-left:20px;">
+                <div style="margin-bottom:20px;">
+                    <div style="font-size:0.7rem; color:#55a; text-transform:uppercase; letter-spacing:2px;">Idade Estelar</div>
+                    <div style="font-size:1.3rem; color:#fff; margin-bottom:10px;">24 Ciclos</div>
+                    <div style="font-size:0.7rem; color:#55a; text-transform:uppercase; letter-spacing:2px;">Sobre Mim</div>
+                    <p style="color:#88c9cc; font-size:0.85rem; line-height:1.5;">Viajante do tempo-espaço em busca de conexões visuais.</p>
                 </div>
 
-                <button class="btn-holo" onclick="togglePlayer()"><i class="fas fa-music"></i> Música</button>
-
-                <div class="holo-player" id="music-player">
-                    <div class="label" style="margin-bottom: 10px;">Playing: Cosmic Reflections</div>
-                    <div style="display: flex; align-items: center; gap: 15px;">
-                        <i class="fas fa-play" style="color:#fff"></i>
+                <div class="holo-player" id="music-player" style="display: block;">
+                    <div id="track-name" style="font-size:0.7rem; color:#55a; text-transform:uppercase; margin-bottom:10px;">Iniciando...</div>
+                    <div style="display:flex; align-items:center; gap:15px;">
+                        <i id="play-icon" class="fas fa-pause" style="color:#fff; cursor:pointer;" onclick="togglePlay()"></i>
                         <div style="flex:1; height:2px; background:rgba(255,255,255,0.1); position:relative;">
-                            <div style="width:60%; height:100%; background:var(--text); box-shadow: 0 0 10px var(--text);"></div>
+                            <div id="progress-bar" style="width:0%; height:100%; background:var(--text); box-shadow:0 0 10px var(--text);"></div>
                         </div>
+                        <i class="fas fa-volume-down" style="color:var(--text); font-size:0.8rem;"></i>
+                        <input type="range" class="volume-ctrl" min="0" max="1" step="0.1" value="0.5" oninput="changeVolume(this.value)">
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 
     <script>
-        // Função para trocar de "página"
-        function changeView(viewId) {
-            document.getElementById('view-home').classList.remove('active');
-            document.getElementById('view-home').classList.add('hidden');
-            document.getElementById('view-profile').classList.remove('active');
-            document.getElementById('view-profile').classList.add('hidden');
+        const playlist = [
+            { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
+            { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
+            { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
+            { name: "The Sound of Silence", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
+            { name: "Desireless - Voyage Voyage", url: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
+        ];
 
-            const nextView = document.getElementById(viewId);
-            nextView.classList.remove('hidden');
-            nextView.classList.add('active');
+        let currentTrack = 0;
+        const audio = new Audio();
+        audio.volume = 0.5;
+
+        function showAlert() {
+            const alert = document.getElementById('security-alert');
+            alert.style.bottom = '30px';
+            setTimeout(() => alert.style.bottom = '-100px', 2000);
         }
 
-        // Zoom das fotos
+        // TRAVAS DE SEGURANÇA JS
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'i' || e.key === 'I')) {
+                e.preventDefault(); showAlert();
+            }
+        });
+        document.addEventListener('contextmenu', e => { e.preventDefault(); showAlert(); });
+        document.addEventListener('dragstart', e => e.preventDefault());
+
+        function loadTrack(index) {
+            audio.src = playlist[index].url;
+            document.getElementById('track-name').innerText = "Playing: " + playlist[index].name;
+            audio.play();
+        }
+
+        audio.onended = () => {
+            currentTrack = (currentTrack + 1) % playlist.length;
+            loadTrack(currentTrack);
+        };
+
+        audio.ontimeupdate = () => {
+            const pct = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('progress-bar').style.width = pct + "%";
+        };
+
+        function accessProfile() {
+            changeView('view-profile');
+            loadTrack(currentTrack);
+        }
+
+        function togglePlay() {
+            if (audio.paused) { audio.play(); document.getElementById('play-icon').className = "fas fa-pause"; }
+            else { audio.pause(); document.getElementById('play-icon').className = "fas fa-play"; }
+        }
+
+        function changeVolume(val) { audio.volume = val; }
+
+        function changeView(viewId) {
+            document.querySelectorAll('.view').forEach(v => { v.classList.remove('active'); v.classList.add('hidden'); });
+            document.getElementById(viewId).classList.replace('hidden', 'active');
+        }
+
         function openZoom(url) {
             document.getElementById('zoom-img').src = url;
             document.getElementById('lightbox').style.display = 'flex';
         }
 
-        // Toggle Player
-        function togglePlayer() {
-            const player = document.getElementById('music-player');
-            player.style.display = (player.style.display === 'block') ? 'none' : 'block';
+        // Efeito Digitação
+        const text = "BEM VINDOS AO MEU XATSPACE";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("xatspace-welcome").innerHTML += text.charAt(i);
+                i++; setTimeout(typeWriter, 120);
+            }
         }
+        window.onload = typeWriter;
 
-        // Parallax 3D
         const card = document.getElementById('card');
         document.addEventListener('mousemove', (e) => {
             let xAxis = (window.innerWidth / 2 - e.pageX) / 45;
             let yAxis = (window.innerHeight / 2 - e.pageY) / 45;
             card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
-
-        // Bloqueio de clique direito
-        document.addEventListener('contextmenu', e => e.preventDefault());
-
-        // Animação de Digitação (Typing Effect)
-        const textToType = "BEM VINDOS AO MEU XATSPACE";
-        const typingElement = document.getElementById("xatspace-welcome");
-        let charIndex = 0;
-
-        function typeWriter() {
-            if (charIndex < textToType.length) {
-                typingElement.innerHTML += textToType.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeWriter, 120); // Velocidade de digitação (120ms por letra)
-            }
-        }
-
-        // Iniciar a digitação assim que a página carregar
-        window.onload = () => {
-            setTimeout(typeWriter, 500); // Espera meio segundo antes de começar a digitar
-        };
     </script>
 </body>
 </html>
