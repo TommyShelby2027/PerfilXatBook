@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Holográfico - Interativo</title>
+    <title>Hologram Profile - Seamless Transition</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
             --glow: rgba(0, 255, 255, 0.5);
             --glass: rgba(255, 255, 255, 0.05);
             --text: #b2fefa;
+            --transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
@@ -21,137 +22,207 @@
             margin: 0;
             font-family: 'Segoe UI', sans-serif;
             overflow: hidden;
-            perspective: 1000px;
+            perspective: 1200px;
         }
 
+        /* PAINEL PRINCIPAL */
         .hologram-frame {
             width: 950px;
             height: 600px;
             background: var(--glass);
-            backdrop-filter: blur(20px);
-            border-radius: 25px;
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
             border: 1px solid rgba(0, 255, 255, 0.2);
-            display: flex;
-            padding: 40px;
             position: relative;
             transform-style: preserve-3d;
-            box-shadow: 0 0 40px rgba(0, 210, 255, 0.1);
+            box-shadow: 0 0 50px rgba(0, 210, 255, 0.1);
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            overflow: hidden; /* Garante que o conteúdo não saia na transição */
         }
 
-        /* LADO ESQUERDO */
-        .main-info { flex: 2; display: flex; flex-direction: column; }
-        h1 { font-size: 3.5rem; margin: 0; color: var(--text); letter-spacing: 6px; text-shadow: 0 0 20px var(--glow); font-family: serif; }
-        .description { color: #88c9cc; font-size: 0.9rem; max-width: 480px; line-height: 1.6; margin: 15px 0 30px 0; }
-
-        /* HEXÁGONOS */
-        .hex-container { position: relative; height: 250px; }
-        .hexagon {
+        /* ESTADOS DE VISIBILIDADE */
+        .view {
             position: absolute;
-            width: 100px;
-            height: 110px;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            bottom: 40px;
+            transition: var(--transition);
+            display: flex;
+            gap: 30px;
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: scale(0.9) translateZ(-100px);
+            pointer-events: none;
+        }
+
+        .active {
+            opacity: 1;
+            transform: scale(1) translateZ(0);
+            pointer-events: auto;
+        }
+
+        /* VIEW 1: COLMEIA (HOME) */
+        .home-left { flex: 2; }
+        .hex-grid { position: relative; height: 250px; margin-top: 20px; }
+        .hexagon {
+            position: absolute; width: 100px; height: 110px;
             clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-            border: 2px solid var(--glow);
-            overflow: hidden;
-            transition: 0.4s;
-            cursor: zoom-in;
+            border: 2px solid var(--glow); overflow: hidden; cursor: zoom-in; transition: 0.3s;
         }
-        .hexagon img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.4s; }
-        .hexagon:hover img { opacity: 1; transform: scale(1.1); }
+        .hexagon img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+        .hexagon:hover { border-color: #fff; transform: scale(1.05); }
 
-        .hex-main { width: 170px; height: 190px; left: 180px; top: 10px; cursor: pointer; }
-        .hex-1 { left: 80px; top: 20px; }
-        .hex-2 { left: 20px; top: 90px; }
-        .hex-3 { left: 80px; top: 160px; }
-        .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
+        .hex-main { width: 170px; height: 190px; left: 180px; top: 10px; cursor: pointer; border-width: 3px; }
+        .hex-1 { left: 80px; top: 20px; } .hex-2 { left: 20px; top: 90px; }
+        .hex-3 { left: 80px; top: 160px; } .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
 
-        /* VISUAL DIARY (DIREITA) */
-        .diary-column { flex: 0.8; border-left: 1px solid rgba(0, 255, 255, 0.1); padding-left: 30px; display: flex; flex-direction: column; gap: 15px; }
-        .diary-frame { width: 100%; height: 105px; border-radius: 30px 5px 30px 5px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); cursor: zoom-in; transition: 0.3s; }
-        .diary-frame img { width: 100%; height: 100%; object-fit: cover; }
-        .diary-frame:hover { border-color: var(--text); transform: translateX(5px); }
+        /* VIEW 2: PERFIL DETALHADO */
+        .profile-photo-area {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            border-right: 1px solid rgba(0, 255, 255, 0.1); padding-right: 20px;
+        }
+        .large-hex {
+            width: 200px; height: 220px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            border: 3px solid var(--text); box-shadow: 0 0 30px var(--glow);
+        }
+        .large-hex img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* EFEITO DE ZOOM (LIGHTBOX) */
+        .details-area { flex: 1.5; padding-left: 20px; }
+        .info-box { margin-bottom: 20px; }
+        .label { font-size: 0.7rem; color: #55a; text-transform: uppercase; letter-spacing: 2px; }
+        .value { font-size: 1.3rem; color: #fff; margin-bottom: 10px; }
+
+        /* PLAYER HOLOGRÁFICO */
+        .holo-player {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+            border-radius: 15px; padding: 15px; margin-top: 20px;
+            display: none; animation: slideUp 0.4s ease-out forwards;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* BOTÕES */
+        .btn-holo {
+            background: transparent; border: 1px solid var(--glow); color: var(--text);
+            padding: 10px 25px; border-radius: 20px; cursor: pointer; text-transform: uppercase;
+            font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-holo:hover { background: var(--glow); color: #000; box-shadow: 0 0 20px var(--glow); }
+
+        /* LIGHTBOX (ZOOM) */
         #lightbox {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            cursor: zoom-out;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center;
+            z-index: 9999; backdrop-filter: blur(15px); cursor: zoom-out;
         }
-        #lightbox img {
-            max-width: 80%;
-            max-height: 80%;
-            border: 2px solid var(--text);
-            box-shadow: 0 0 50px var(--glow);
-            border-radius: 10px;
-            animation: zoomIn 0.3s ease-out;
-        }
-        @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        #lightbox img { max-width: 80%; max-height: 80%; border: 2px solid var(--text); border-radius: 10px; }
+
     </style>
 </head>
 <body>
 
-    <div id="lightbox" onclick="closeZoom()">
-        <img id="zoom-img" src="">
-    </div>
+    <div id="lightbox" onclick="this.style.display='none'"><img id="zoom-img"></div>
 
     <div class="hologram-frame" id="card">
-        <div class="main-info">
-            <h1>AURORA LUNA</h1>
-            <p class="description">Clique nas imagens para expandir o registro visual.</p>
-
-            <div class="hex-container">
-                <div class="hexagon hex-1" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-                <div class="hexagon hex-2" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
-                <div class="hexagon hex-3" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+        
+        <div class="view active" id="view-home">
+            <div class="home-left">
+                <h1 style="color: var(--text); font-size: 3rem; margin: 0; letter-spacing: 5px;">AURORA LUNA</h1>
+                <p style="color: #88c9cc; font-size: 0.9rem;">Toque no centro para acessar os registros estelares.</p>
                 
-                <div class="hexagon hex-main" onclick="window.location.href='perfil.html'">
-                    <img src="https://i.imgur.com/YDKnxJi.jpeg" style="opacity: 1;">
-                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; font-size:2.5rem; text-shadow:0 0 15px var(--glow);">
-                        <i class="fas fa-play-circle"></i>
+                <div class="hex-grid">
+                    <div class="hexagon hex-1" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                    <div class="hexagon hex-2" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
+                    <div class="hexagon hex-3" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                    
+                    <div class="hexagon hex-main" onclick="changeView('view-profile')">
+                        <img src="https://i.imgur.com/YDKnxJi.jpeg" style="opacity: 1;">
+                        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; font-size:2.5rem; text-shadow: 0 0 15px var(--glow);">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
                     </div>
-                </div>
 
-                <div class="hexagon hex-4" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                    <div class="hexagon hex-4" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                </div>
+            </div>
+
+            <div style="flex: 0.8; border-left: 1px solid rgba(0,255,255,0.1); padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="color: #fff; font-size: 0.8rem; text-align: right; letter-spacing: 2px;">VISUAL DIARY</div>
+                <div style="height: 100px; border-radius: 20px 5px; overflow: hidden; border: 1px solid var(--glass);" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg" width="100%" height="100%" style="object-fit: cover;"></div>
+                <div style="height: 100px; border-radius: 5px 20px; overflow: hidden; border: 1px solid var(--glass);" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg" width="100%" height="100%" style="object-fit: cover;"></div>
             </div>
         </div>
 
-        <div class="diary-column">
-            <div style="color: #fff; letter-spacing: 2px; margin-bottom: 10px; text-align: right;">VISUAL DIARY</div>
-            <div class="diary-frame" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-            <div class="diary-frame" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
-            <div class="diary-frame" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
-            <div class="diary-frame" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
+        <div class="view hidden" id="view-profile">
+            <div class="profile-photo-area">
+                <div class="large-hex"><img src="https://i.imgur.com/YDKnxJi.jpeg"></div>
+                <h2 style="margin: 15px 0 5px 0; color: #fff;">AURORA LUNA</h2>
+                <button class="btn-holo" onclick="changeView('view-home')" style="border-color: #555; font-size: 0.6rem;"> <i class="fas fa-chevron-left"></i> Voltar</button>
+            </div>
+
+            <div class="details-area">
+                <div class="info-box">
+                    <div class="label">Idade Estelar</div>
+                    <div class="value">24 Ciclos</div>
+                    <div class="label">Sobre Mim</div>
+                    <p style="color: #88c9cc; font-size: 0.85rem; line-height: 1.5;">Viajante do tempo-espaço em busca de conexões visuais. Artista digital especializada em interfaces que não deveriam existir.</p>
+                </div>
+
+                <button class="btn-holo" onclick="togglePlayer()"><i class="fas fa-music"></i> Música</button>
+
+                <div class="holo-player" id="music-player">
+                    <div class="label" style="margin-bottom: 10px;">Playing: Cosmic Reflections</div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <i class="fas fa-play" style="color:#fff"></i>
+                        <div style="flex:1; height:2px; background:rgba(255,255,255,0.1); position:relative;">
+                            <div style="width:60%; height:100%; background:var(--text); box-shadow: 0 0 10px var(--text);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+
     </div>
 
     <script>
-        // Função para abrir o Zoom
+        // Função para trocar de "página" dentro do holograma
+        function changeView(viewId) {
+            document.getElementById('view-home').classList.remove('active');
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-profile').classList.remove('active');
+            document.getElementById('view-profile').classList.add('hidden');
+
+            const nextView = document.getElementById(viewId);
+            nextView.classList.remove('hidden');
+            nextView.classList.add('active');
+        }
+
+        // Função para o Zoom das fotos
         function openZoom(url) {
-            const lb = document.getElementById('lightbox');
-            const img = document.getElementById('zoom-img');
-            img.src = url;
-            lb.style.display = 'flex';
+            document.getElementById('zoom-img').src = url;
+            document.getElementById('lightbox').style.display = 'flex';
         }
 
-        // Função para fechar o Zoom
-        function closeZoom() {
-            document.getElementById('lightbox').style.display = 'none';
+        // Mostrar/Esconder Player
+        function togglePlayer() {
+            const player = document.getElementById('music-player');
+            player.style.display = (player.style.display === 'block') ? 'none' : 'block';
         }
 
-        // Parallax do painel
+        // Parallax 3D suave
         const card = document.getElementById('card');
         document.addEventListener('mousemove', (e) => {
-            let xAxis = (window.innerWidth / 2 - e.pageX) / 40;
-            let yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 45;
             card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
 
-        // Bloqueio de clique direito
+        // Bloqueio de segurança
         document.addEventListener('contextmenu', e => e.preventDefault());
     </script>
 </body>
