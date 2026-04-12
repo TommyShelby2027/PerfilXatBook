@@ -66,17 +66,17 @@
             pointer-events: auto;
         }
 
-        /* BANNER ANIMADO (NOVO) */
+        /* BANNER ANIMADO NA PARTE INFERIOR */
         .welcome-banner {
             font-size: 0.7rem;
             letter-spacing: 5px;
             color: var(--text);
             text-transform: uppercase;
-            margin-bottom: 10px;
-            display: block;
+            display: inline-block;
             animation: bannerGlow 2s infinite alternate;
             border-left: 3px solid var(--text);
             padding-left: 10px;
+            margin-top: 30px; /* Espaçamento após a colmeia */
         }
 
         @keyframes bannerGlow {
@@ -85,7 +85,7 @@
         }
 
         /* VIEW 1: COLMEIA (HOME) */
-        .home-left { flex: 2; }
+        .home-left { flex: 2; display: flex; flex-direction: column; }
         .hex-grid { position: relative; height: 250px; margin-top: 20px; }
         .hexagon {
             position: absolute; width: 100px; height: 110px;
@@ -99,25 +99,24 @@
         .hex-1 { left: 80px; top: 20px; } .hex-2 { left: 20px; top: 90px; }
         .hex-3 { left: 80px; top: 160px; } .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
 
-        /* GALERIA LATERAL (MODIFICADA) */
+        /* GALERIA LATERAL */
         .gallery-container {
             flex: 0.8; 
             border-left: 1px solid rgba(0,255,255,0.1); 
             padding-left: 20px; 
             display: flex; 
             flex-direction: column; 
-            gap: 12px;
+            gap: 10px;
             height: 100%;
         }
 
         .gallery-item {
-            height: 90px; 
+            height: 85px; 
             border-radius: 10px; 
             overflow: hidden; 
             border: 1px solid var(--glass);
             cursor: pointer;
             transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
         }
 
         .gallery-item img {
@@ -172,7 +171,7 @@
         }
         .btn-holo:hover { background: var(--glow); color: #000; box-shadow: 0 0 20px var(--glow); }
 
-        /* LIGHTBOX (ZOOM) */
+        /* LIGHTBOX */
         #lightbox {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center;
@@ -190,8 +189,6 @@
         
         <div class="view active" id="view-home">
             <div class="home-left">
-                <span class="welcome-banner">Bem vindos ao meuxatspace</span>
-                
                 <h1 style="color: var(--text); font-size: 3rem; margin: 0; letter-spacing: 5px;">AURORA LUNA</h1>
                 <p style="color: #88c9cc; font-size: 0.9rem;">Toque no centro para acessar os registros estelares.</p>
                 
@@ -208,6 +205,10 @@
                     </div>
 
                     <div class="hexagon hex-4" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
+                </div>
+
+                <div>
+                    <span class="welcome-banner">Bem vindos ao meu xatspace</span>
                 </div>
             </div>
 
@@ -228,6 +229,10 @@
 
                 <div class="gallery-item" onclick="openZoom('https://i.imgur.com/YDKnxJi.jpeg')">
                     <img src="https://i.imgur.com/YDKnxJi.jpeg">
+                </div>
+
+                <div class="gallery-item" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')">
+                    <img src="https://i.imgur.com/0h6IQIZ.jpeg">
                 </div>
             </div>
         </div>
