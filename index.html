@@ -66,24 +66,6 @@
             pointer-events: auto;
         }
 
-        /* BANNER ANIMADO NA PARTE INFERIOR */
-        .welcome-banner {
-            font-size: 0.7rem;
-            letter-spacing: 5px;
-            color: var(--text);
-            text-transform: uppercase;
-            display: inline-block;
-            animation: bannerGlow 2s infinite alternate;
-            border-left: 3px solid var(--text);
-            padding-left: 10px;
-            margin-top: 30px; /* Espaçamento após a colmeia */
-        }
-
-        @keyframes bannerGlow {
-            from { text-shadow: 0 0 5px var(--glow); opacity: 0.8; }
-            to { text-shadow: 0 0 20px var(--text), 0 0 30px var(--glow); opacity: 1; }
-        }
-
         /* VIEW 1: COLMEIA (HOME) */
         .home-left { flex: 2; display: flex; flex-direction: column; }
         .hex-grid { position: relative; height: 250px; margin-top: 20px; }
@@ -99,7 +81,30 @@
         .hex-1 { left: 80px; top: 20px; } .hex-2 { left: 20px; top: 90px; }
         .hex-3 { left: 80px; top: 160px; } .hex-4 { left: 360px; top: 160px; width: 80px; height: 90px; }
 
-        /* GALERIA LATERAL */
+        /* BANNER ANIMADO DIGITANDO (GRANDE) */
+        #xatspace-welcome {
+            font-size: 2.2rem; /* Letras grandes para preencher */
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-top: 40px;
+            margin-bottom: 0;
+            border-right: 4px solid var(--glow); /* O "cursor" piscando */
+            padding-right: 8px;
+            text-shadow: 0 0 15px var(--glow); /* Efeito neon */
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            align-self: flex-start;
+            animation: blink-caret 0.8s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--glow); }
+        }
+
+        /* GALERIA LATERAL (5 FOTOS) */
         .gallery-container {
             flex: 0.8; 
             border-left: 1px solid rgba(0,255,255,0.1); 
@@ -207,9 +212,7 @@
                     <div class="hexagon hex-4" onclick="openZoom('https://i.imgur.com/0h6IQIZ.jpeg')"><img src="https://i.imgur.com/0h6IQIZ.jpeg"></div>
                 </div>
 
-                <div>
-                    <span class="welcome-banner">Bem vindos ao meu xatspace</span>
-                </div>
+                <h1 id="xatspace-welcome"></h1>
             </div>
 
             <div class="gallery-container">
@@ -269,6 +272,7 @@
     </div>
 
     <script>
+        // Função para trocar de "página"
         function changeView(viewId) {
             document.getElementById('view-home').classList.remove('active');
             document.getElementById('view-home').classList.add('hidden');
@@ -280,16 +284,19 @@
             nextView.classList.add('active');
         }
 
+        // Zoom das fotos
         function openZoom(url) {
             document.getElementById('zoom-img').src = url;
             document.getElementById('lightbox').style.display = 'flex';
         }
 
+        // Toggle Player
         function togglePlayer() {
             const player = document.getElementById('music-player');
             player.style.display = (player.style.display === 'block') ? 'none' : 'block';
         }
 
+        // Parallax 3D
         const card = document.getElementById('card');
         document.addEventListener('mousemove', (e) => {
             let xAxis = (window.innerWidth / 2 - e.pageX) / 45;
@@ -297,7 +304,26 @@
             card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
 
+        // Bloqueio de clique direito
         document.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Animação de Digitação (Typing Effect)
+        const textToType = "BEM VINDOS AO MEU XATSPACE";
+        const typingElement = document.getElementById("xatspace-welcome");
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                typingElement.innerHTML += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 120); // Velocidade de digitação (120ms por letra)
+            }
+        }
+
+        // Iniciar a digitação assim que a página carregar
+        window.onload = () => {
+            setTimeout(typeWriter, 500); // Espera meio segundo antes de começar a digitar
+        };
     </script>
 </body>
 </html>
