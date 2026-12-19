@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XatBook - Tommy</title>
+<title>XatBook - Gabriel</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -48,7 +48,13 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00d9ff
 textarea{resize:vertical;min-height:82px}
 .composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.composer-hint{font-size:12px;color:var(--muted)}
 .feed-title{font-size:16px;margin:19px 3px 12px;display:flex;align-items:center;gap:9px}.feed-title i{color:var(--cyan)}
-.post{padding:17px;margin-bottom:13px;overflow-wrap:anywhere}.post-head{display:flex;align-items:center;gap:10px}.post-avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#005caa,#00d9ff);display:grid;place-items:center;color:white}
+.post{padding:17px;margin-bottom:13px;overflow-wrap:anywhere}
+#feed{max-height:65vh;min-height:120px;overflow-y:auto;overflow-x:hidden;padding:2px 8px 2px 2px;scroll-behavior:smooth;overscroll-behavior:contain}
+#feed::-webkit-scrollbar{width:8px}
+#feed::-webkit-scrollbar-track{background:rgba(255,255,255,.045);border-radius:10px}
+#feed::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--cyan));border-radius:10px}
+#feed{scrollbar-width:thin;scrollbar-color:var(--cyan) rgba(255,255,255,.045)}
+.post-head{display:flex;align-items:center;gap:10px}.post-avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#005caa,#00d9ff);display:grid;place-items:center;color:white}
 .post-meta{flex:1}.post-meta strong{font-size:14px;color:var(--cyan)}.post-meta small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .post-text{white-space:pre-wrap;line-height:1.6;font-size:14px;margin:15px 0 12px;color:#e8edf2}
 .post-actions{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:flex-end}
@@ -194,7 +200,12 @@ function publicar(){
  if(!nome||!texto){alert("Preencha seu nome e o recado antes de publicar.");return}
  db.ref("posts").push({nome,texto,criadoEm:Date.now()}).then(()=>{
   document.getElementById("textoPost").value="";
- }).catch(()=>alert("Não foi possível publicar. Verifique sua conexão."));
+  const feed=document.getElementById("feed");
+  feed.scrollTo({top:0,behavior:"smooth"});
+ }).catch((erro)=>{
+  console.error("Erro ao publicar no Firebase:",erro);
+  alert("Não foi possível publicar. Verifique a conexão e as regras de acesso do Firebase.");
+ });
 }
 function confirmarAdicionarAmigo(){
  const nome=document.getElementById("nomeAmigoInput").value.trim();
@@ -240,14 +251,12 @@ db.ref("posts").on("value",snap=>{
  });
  if(!count){const empty=document.createElement("div");empty.className="panel post subtle";empty.textContent="Ainda não há publicações. Seja o primeiro a deixar um recado!";feed.appendChild(empty)}
  document.getElementById("postCount").textContent=count;
-},()=>{document.getElementById("feed").textContent="Não foi possível carregar as publicações."});
+ feed.scrollTop=0;
+},(erro)=>{console.error("Erro ao carregar mural:",erro);document.getElementById("feed").textContent="Não foi possível carregar as publicações. Verifique as permissões do Firebase."});
 
 const playlist=[
-{name:"Abraham-Mateo - BAI LALA",url:"https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1"},
-{name:"Alex Warren - Ordinary",url:"https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1"},
-{name:"Eminem - You dont know",url:"https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1"},
-{name:"The Sound of Silence",url:"https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1"},
-{name:"Voyage Voyage",url:"https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1"}
+{name:"Avicii - Without You (Sound Rush Hardstyle Bootleg",url:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"},
+{name:"Billie Eilish - Bad Guy (Tiesto Remix)",url:"https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"}
 ];
 let sIdx=0;const audio=new Audio();audio.volume=.7;
 function loadS(i){sIdx=i;audio.src=playlist[i].url;document.getElementById("trackName").textContent=playlist[i].name;document.getElementById("progressBar").style.width="0%"}
