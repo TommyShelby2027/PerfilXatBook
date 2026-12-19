@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:#f5f7fa;font-family:Segoe UI,Arial,sans
 .logo{font-size:25px;font-weight:900;letter-spacing:.5px;color:var(--blue);text-shadow:0 0 15px #0088ff88;white-space:nowrap}
 .search{flex:1;max-width:430px;position:relative}.search i{position:absolute;left:14px;top:12px;color:var(--cyan)}
 .search input{margin:0;border-radius:25px;padding:11px 15px 11px 40px;background:#111820;border:1px solid #183344}
-.top-actions{margin-left:auto;display:flex;gap:10px}.top-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#111b25;border:1px solid var(--line);color:var(--cyan)}
+.top-actions{margin-left:auto;display:flex;gap:10px}.top-icon{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#111b25;border:1px solid var(--line);color:var(--cyan);cursor:pointer;transition:.2s}.top-icon:hover{background:#06304b;box-shadow:0 0 14px #00d9ff44}.notification-badge{display:none;position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#e53935;color:white;border:2px solid #05080c;font-size:10px;font-weight:900;line-height:15px;text-align:center}
 .page{max-width:1250px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:265px minmax(0,1fr) 340px;gap:20px;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 35px #0008;backdrop-filter:blur(14px);overflow:hidden}
 .left-col,.right-col{position:sticky;top:84px}.right-col{min-width:0}
@@ -88,7 +88,7 @@ textarea{resize:vertical;min-height:82px}
 <header class="topbar">
   <div class="logo">XatBook</div>
   <div class="search"><i class="fas fa-search"></i><input aria-label="Pesquisar" placeholder="Pesquisar no XatBook" onkeydown="if(event.key==='Enter')triggerAlert()"></div>
-  <div class="top-actions"><div class="top-icon"><i class="fas fa-house"></i></div><div class="top-icon"><i class="fas fa-user-group"></i></div><div class="top-icon"><i class="fas fa-bell"></i></div></div>
+  <div class="top-actions"><button class="top-icon" type="button" title="Início" aria-label="Início" onclick="voltarInicio()"><i class="fas fa-house"></i></button><button class="top-icon" type="button" title="Amigos" aria-label="Amigos" onclick="toggleAmigosDireita()"><i class="fas fa-user-group"></i></button><button class="top-icon" type="button" title="Notificações" aria-label="Notificações" onclick="abrirNotificacoes()"><i class="fas fa-bell"></i><span id="notificationBadge" class="notification-badge">0</span></button></div>
 </header>
 
 <div id="security-alert" class="alert">Copyright - Acesso Proibido</div>
@@ -151,7 +151,7 @@ textarea{resize:vertical;min-height:82px}
       <textarea id="textoPost" rows="3" placeholder="No que você está pensando?"></textarea>
       <div class="composer-bottom"><span class="composer-hint"><i class="fas fa-globe-americas" style="color:var(--cyan)"></i> Publicação pública</span><button class="btn primary" onclick="publicar()"><i class="fas fa-paper-plane"></i> Publicar</button></div>
     </section>
-    <div class="footer">XatBook • Conecte-se e compartilhe</div>
+    <div class="footer">XatBook • Conecte-se e compartilhe<br><strong>Designer Tommy</strong></div>
   </section>
 
   <aside class="right-col">
@@ -159,7 +159,7 @@ textarea{resize:vertical;min-height:82px}
       <h3><i class="fas fa-stream"></i> Publicações <span class="count-pill"><span id="postCountFeed">0</span></span></h3>
       <div id="feed"><div class="panel post subtle">Carregando publicações...</div></div>
     </section>
-    <section class="panel right-box"><h3><i class="fas fa-user-friends"></i> Amigos</h3><div id="listaAmigosDireita" class="subtle">Carregando amigos...</div></section>
+    <section id="painelAmigosDireita" class="panel right-box" style="display:none"><h3><i class="fas fa-user-friends"></i> Amigos</h3><div id="listaAmigosDireita" class="subtle">Carregando amigos...</div></section>
     <section class="panel right-box"><h3><i class="fas fa-globe"></i> Comunidades</h3><a class="community-link" href="https://xat.com/trade" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Xat Trade</a><a class="community-link" href="https://xat.com/Ayuda" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Xat Ayuda</a></section>
   </aside>
 </main>
@@ -191,8 +191,34 @@ function toggleComunidade(){toggle("menuComunidade")}
 function togglePerfil(){toggle("menuPerfil")}
 function toggleListaAmigos(){toggle("menuAmigos")}
 function togglePlayer(){const p=document.getElementById("playerBox");p.style.display=p.style.display==="block"?"none":"block";if(!audio.src)loadS(0)}
-function voltarInicio(){document.getElementById("galeriaDireita").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
-function abrirPublicacoes(){const painel=document.getElementById("painelPublicacoes");painel.style.display="block";painel.scrollIntoView({behavior:"smooth",block:"start"});}
+function voltarInicio(){
+ document.getElementById("painelPublicacoes").style.display="none";
+ document.getElementById("painelAmigosDireita").style.display="none";
+ document.getElementById("galeriaDireita").style.display="none";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function abrirPublicacoes(){
+ const painel=document.getElementById("painelPublicacoes");
+ painel.style.display="block";
+ limparNotificacoes();
+ painel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function toggleAmigosDireita(){
+ const painel=document.getElementById("painelAmigosDireita");
+ painel.style.display=painel.style.display==="none"?"block":"none";
+ if(painel.style.display==="block")painel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function abrirNotificacoes(){abrirPublicacoes();}
+let knownPostKeys=null;
+let newPostKeys=new Set();
+function atualizarNotificacoes(){
+ const badge=document.getElementById("notificationBadge");
+ const total=newPostKeys.size;
+ badge.textContent=total>99?"99+":String(total);
+ badge.style.display=total?"block":"none";
+ badge.title=total===1?"1 nova publicação":total+" novas publicações";
+}
+function limparNotificacoes(){newPostKeys.clear();atualizarNotificacoes();}
 function openZoomManual(url){document.getElementById("imgZoomed").src=url;document.getElementById("zoomOverlay").style.display="flex"}
 function prepararExclusao(id,tipo){idRemover=id;tipoRemover=tipo;document.getElementById("senhaAdmDel").value="";abrirModal("modalRemover")}
 document.getElementById("btnConfirmarRemover").onclick=()=>{
@@ -240,6 +266,18 @@ db.ref("amigos").on("value",snap=>{
 },()=>{document.getElementById("listaAmigos").textContent="Não foi possível carregar."});
 db.ref("posts").on("value",snap=>{
  const feed=document.getElementById("feed");
+ const currentKeys=new Set();
+ snap.forEach(item=>{
+  const data=item.val();
+  if(data && typeof data==="object" && (typeof data.texto==="string" || typeof data.text==="string"))currentKeys.add(item.key);
+ });
+ // A primeira leitura apenas registra o que já existia; depois, cada novo post gera notificação.
+ if(knownPostKeys===null){knownPostKeys=currentKeys;}
+ else{
+  currentKeys.forEach(key=>{if(!knownPostKeys.has(key))newPostKeys.add(key)});
+  knownPostKeys=currentKeys;
+  atualizarNotificacoes();
+ }
  const posts=[];
  // Cada publicação criada pelo botão Publicar é um filho direto de /posts.
  snap.forEach(item=>{
