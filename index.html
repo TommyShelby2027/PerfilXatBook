@@ -18,9 +18,9 @@ body{margin:0;background:var(--bg);color:#f5f7fa;font-family:Segoe UI,Arial,sans
 .search{flex:1;max-width:430px;position:relative}.search i{position:absolute;left:14px;top:12px;color:var(--cyan)}
 .search input{margin:0;border-radius:25px;padding:11px 15px 11px 40px;background:#111820;border:1px solid #183344}
 .top-actions{margin-left:auto;display:flex;gap:10px}.top-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#111b25;border:1px solid var(--line);color:var(--cyan)}
-.page{max-width:1250px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:265px minmax(0,1fr) 260px;gap:20px;align-items:start}
+.page{max-width:1250px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:265px minmax(0,1fr) 340px;gap:20px;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 35px #0008;backdrop-filter:blur(14px);overflow:hidden}
-.left-col,.right-col{position:sticky;top:84px}
+.left-col,.right-col{position:sticky;top:84px}.right-col{min-width:0}
 .profile-card{padding:0 0 18px;text-align:center}
 .cover-mini{height:90px;background:linear-gradient(120deg,#001b35,#005b9d,#00a7c9);position:relative;overflow:hidden}
 .cover-mini:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#00d9ff88,transparent 40%)}
@@ -48,8 +48,10 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00d9ff
 textarea{resize:vertical;min-height:82px}
 .composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.composer-hint{font-size:12px;color:var(--muted)}
 .feed-title{font-size:16px;margin:19px 3px 12px;display:flex;align-items:center;gap:9px}.feed-title i{color:var(--cyan)}
+.count-pill{font-size:11px;font-weight:600;color:var(--cyan);background:rgba(0,136,255,.14);border:1px solid var(--line);border-radius:20px;padding:5px 9px;margin-left:3px}
 .post{padding:17px;margin-bottom:13px;overflow-wrap:anywhere}
-#feed{max-height:65vh;min-height:120px;overflow-y:auto;overflow-x:hidden;padding:2px 8px 2px 2px;scroll-behavior:smooth;overscroll-behavior:contain}
+#feed{display:block;width:100%;height:62vh;max-height:650px;min-height:220px;overflow-y:auto!important;overflow-x:hidden;padding:2px 9px 2px 2px;scroll-behavior:smooth;overscroll-behavior:contain;border-radius:12px; scrollbar-gutter:stable; -webkit-overflow-scrolling:touch}
+@media(max-width:680px){#feed{height:55vh;max-height:560px;min-height:220px}}
 #feed::-webkit-scrollbar{width:8px}
 #feed::-webkit-scrollbar-track{background:rgba(255,255,255,.045);border-radius:10px}
 #feed::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--cyan));border-radius:10px}
@@ -110,6 +112,7 @@ textarea{resize:vertical;min-height:82px}
     </section>
     <section class="panel menu">
       <button class="active" onclick="voltarInicio()"><i class="fas fa-house"></i> Início</button>
+      <button onclick="abrirPublicacoes()"><i class="fas fa-newspaper"></i> Publicações <span id="menuPostCount" style="margin-left:auto;color:var(--cyan);font-weight:800">0</span></button>
       <button onclick="togglePerfil()"><i class="fas fa-user"></i> Perfil</button>
       <div id="menuPerfil" class="submenu"><div class="info-perfil"><b>Idade:</b> 20<br><b>Signo:</b> Peixes<br><b>País:</b> Brasil<br><b>Idioma:</b> Português - Espanhol</div></div>
       <button onclick="abrirModal('modalAmigo')"><i class="fas fa-user-plus"></i> Adicionar amigo</button>
@@ -148,12 +151,14 @@ textarea{resize:vertical;min-height:82px}
       <textarea id="textoPost" rows="3" placeholder="No que você está pensando?"></textarea>
       <div class="composer-bottom"><span class="composer-hint"><i class="fas fa-globe-americas" style="color:var(--cyan)"></i> Publicação pública</span><button class="btn primary" onclick="publicar()"><i class="fas fa-paper-plane"></i> Publicar</button></div>
     </section>
-    <h3 class="feed-title"><i class="fas fa-stream"></i> Mural público</h3>
-    <div id="feed"><div class="panel post subtle">Carregando publicações...</div></div>
     <div class="footer">XatBook • Conecte-se e compartilhe</div>
   </section>
 
   <aside class="right-col">
+    <section id="painelPublicacoes" class="panel right-box" style="display:none">
+      <h3><i class="fas fa-stream"></i> Publicações <span class="count-pill"><span id="postCountFeed">0</span></span></h3>
+      <div id="feed"><div class="panel post subtle">Carregando publicações...</div></div>
+    </section>
     <section class="panel right-box"><h3><i class="fas fa-user-friends"></i> Amigos</h3><div id="listaAmigosDireita" class="subtle">Carregando amigos...</div></section>
     <section class="panel right-box"><h3><i class="fas fa-globe"></i> Comunidades</h3><a class="community-link" href="https://xat.com/trade" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Xat Trade</a><a class="community-link" href="https://xat.com/Ayuda" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Xat Ayuda</a></section>
   </aside>
@@ -187,6 +192,7 @@ function togglePerfil(){toggle("menuPerfil")}
 function toggleListaAmigos(){toggle("menuAmigos")}
 function togglePlayer(){const p=document.getElementById("playerBox");p.style.display=p.style.display==="block"?"none":"block";if(!audio.src)loadS(0)}
 function voltarInicio(){document.getElementById("galeriaDireita").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
+function abrirPublicacoes(){const painel=document.getElementById("painelPublicacoes");painel.style.display="block";painel.scrollIntoView({behavior:"smooth",block:"start"});}
 function openZoomManual(url){document.getElementById("imgZoomed").src=url;document.getElementById("zoomOverlay").style.display="flex"}
 function prepararExclusao(id,tipo){idRemover=id;tipoRemover=tipo;document.getElementById("senhaAdmDel").value="";abrirModal("modalRemover")}
 document.getElementById("btnConfirmarRemover").onclick=()=>{
@@ -233,26 +239,53 @@ db.ref("amigos").on("value",snap=>{
  document.getElementById("friendCount").textContent=count;
 },()=>{document.getElementById("listaAmigos").textContent="Não foi possível carregar."});
 db.ref("posts").on("value",snap=>{
- const feed=document.getElementById("feed");feed.textContent="";let count=0;
- const posts=[];snap.forEach(item=>posts.push({key:item.key,data:item.val()}));
- posts.reverse().forEach(({key,data})=>{
-  count++;const card=document.createElement("article");card.className="panel post";
-  const head=document.createElement("div");head.className="post-head";
-  const avatar=document.createElement("div");avatar.className="post-avatar";avatar.innerHTML='<i class="fas fa-user"></i>';
-  const meta=document.createElement("div");meta.className="post-meta";
-  const author=document.createElement("strong");author.textContent=data.nome||"Usuário";
-  const date=document.createElement("small");date.textContent=data.criadoEm?new Date(data.criadoEm).toLocaleString("pt-BR"):"Mural público";
-  meta.append(author,date);head.append(avatar,meta);
-  const body=document.createElement("div");body.className="post-text";body.textContent=data.texto||"";
-  const actions=document.createElement("div");actions.className="post-actions";
-  const del=document.createElement("button");del.className="post-delete";del.innerHTML='<i class="fas fa-trash-alt"></i> Excluir';
-  del.onclick=()=>prepararExclusao(key,"posts");actions.appendChild(del);
-  card.append(head,body,actions);feed.appendChild(card);
+ const feed=document.getElementById("feed");
+ const posts=[];
+ // Cada publicação criada pelo botão Publicar é um filho direto de /posts.
+ snap.forEach(item=>{
+  const data=item.val();
+  if(data && typeof data==="object" && (typeof data.texto==="string" || typeof data.text==="string")){
+   posts.push({key:item.key,data});
+  }
  });
- if(!count){const empty=document.createElement("div");empty.className="panel post subtle";empty.textContent="Ainda não há publicações. Seja o primeiro a deixar um recado!";feed.appendChild(empty)}
- document.getElementById("postCount").textContent=count;
- feed.scrollTop=0;
-},(erro)=>{console.error("Erro ao carregar mural:",erro);document.getElementById("feed").textContent="Não foi possível carregar as publicações. Verifique as permissões do Firebase."});
+ posts.sort((a,b)=>{
+  const ta=Number(a.data.criadoEm||a.data.timestamp)||0;
+  const tb=Number(b.data.criadoEm||b.data.timestamp)||0;
+  return (tb-ta) || b.key.localeCompare(a.key);
+ });
+ const total=posts.length;
+ document.getElementById("postCount").textContent=total;
+ document.getElementById("postCountFeed").textContent=total;
+ document.getElementById("menuPostCount").textContent=total;
+ const fragment=document.createDocumentFragment();
+ if(total===0){
+  const empty=document.createElement("div");
+  empty.className="panel post subtle";
+  empty.textContent="Ainda não há publicações. Seja o primeiro a deixar um recado!";
+  fragment.appendChild(empty);
+ }else{
+  posts.forEach(({key,data})=>{
+   const card=document.createElement("article");card.className="panel post";
+   const head=document.createElement("div");head.className="post-head";
+   const avatar=document.createElement("div");avatar.className="post-avatar";avatar.innerHTML='<i class="fas fa-user"></i>';
+   const meta=document.createElement("div");meta.className="post-meta";
+   const author=document.createElement("strong");author.textContent=data.nome||data.autor||data.name||"Usuário";
+   const date=document.createElement("small");
+   const when=data.criadoEm||data.timestamp;
+   date.textContent=when?new Date(Number(when)).toLocaleString("pt-BR"):"Mural público";
+   meta.append(author,date);head.append(avatar,meta);
+   const body=document.createElement("div");body.className="post-text";body.textContent=data.texto||data.text||"";
+   const actions=document.createElement("div");actions.className="post-actions";
+   const del=document.createElement("button");del.className="post-delete";del.innerHTML='<i class="fas fa-trash-alt"></i> Excluir';
+   del.onclick=()=>prepararExclusao(key,"posts");
+   actions.appendChild(del);card.append(head,body,actions);fragment.appendChild(card);
+  });
+ }
+ feed.replaceChildren(fragment);
+},erro=>{
+ console.error("Erro ao carregar mural:",erro);
+ document.getElementById("feed").textContent="Não foi possível carregar as publicações. Verifique as permissões do Firebase.";
+});
 
 const playlist=[
 {name:"Avicii - Without You (Sound Rush Hardstyle Bootleg",url:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"},
