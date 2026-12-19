@@ -1,295 +1,264 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XatBook - Gabriel</title>
-    
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <style>
-        /* --- RESET E SEGURANÇA --- */
-        * { user-select: none; -webkit-user-drag: none; box-sizing: border-box; }
-
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #0a0a0a;
-            color: white; margin: 0; display: flex; justify-content: center; padding: 20px;
-            min-height: 100vh; overflow-x: hidden;
-        }
-
-        .bg-glow {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url('https://i.imgur.com/4kRbv63.gif');
-            background-size: cover; background-position: center; z-index: -2; opacity: 0.6;
-        }
-
-        .main-container { display: grid; grid-template-columns: 300px 1fr; gap: 20px; width: 100%; max-width: 1000px; z-index: 1; }
-        
-        .box { 
-            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(15px); 
-            border: 1px solid rgba(0, 217, 255, 0.2); border-radius: 15px; 
-            padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.8);
-        }
-
-        .brand-footer { 
-            position: fixed; bottom: 20px; left: 20px; font-size: 24px; font-weight: bold; 
-            color: #0088ff; text-shadow: 0 0 10px rgba(0, 136, 255, 0.8); z-index: 3000; 
-            pointer-events: none; font-family: 'Arial Black', sans-serif;
-        }
-
-        #security-alert, #error-alert {
-            position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%);
-            background: rgba(0, 136, 255, 0.9); color: white; padding: 15px 40px;
-            border-radius: 50px; border: 2px solid #00d9ff; font-weight: bold;
-            transition: 0.5s; z-index: 9999;
-        }
-
-        #error-alert { background: rgba(255, 50, 50, 0.9); border-color: #ff3232; }
-
-        /* --- PLAYER --- */
-        #playerBox { display: none; margin-top: 15px; border-top: 1px solid rgba(0,217,255,0.2); padding-top: 15px; }
-        .track-info { font-size: 13px; color: #00d9ff; text-align: center; margin-bottom: 10px; font-weight: bold; }
-        .player-controls { display: flex; align-items: center; justify-content: center; gap: 20px; }
-        .vol-controls { display: flex; justify-content: center; gap: 15px; margin-top: 10px; font-size: 12px; color: #aaa; }
-        .progress-container { width: 100%; height: 5px; background: #222; border-radius: 5px; cursor: pointer; margin: 10px 0; }
-        .progress-bar { height: 100%; background: #00d9ff; width: 0%; border-radius: 5px; box-shadow: 0 0 8px #00d9ff; }
-
-        /* --- BOTÕES E SUBMENUS --- */
-        .btn {
-            background: rgba(255, 255, 255, 0.05); color: white; border: 1px solid rgba(0, 217, 255, 0.3);
-            padding: 12px; border-radius: 8px; cursor: pointer; text-align: center; font-weight: bold;
-            display: block; margin-bottom: 10px; width: 100%; transition: 0.3s; text-decoration: none;
-        }
-        .btn:hover { background: #00d9ff; color: #0a0a0a; box-shadow: 0 0 10px #00d9ff; }
-        .btn.primary { background: #0088ff; border-color: #0088ff; }
-        .btn.danger { background: #ff3232; border-color: #ff3232; }
-
-        .submenu { display: none; flex-direction: column; gap: 5px; padding: 10px; background: rgba(0, 0, 0, 0.5); border-radius: 8px; margin-bottom: 10px; }
-        .btn-sub { font-size: 13px; padding: 8px; background: rgba(0, 217, 255, 0.1); border: 1px solid rgba(0, 217, 255, 0.3); color: white; border-radius: 5px; text-decoration: none; text-align: center; }
-        
-        .info-perfil { font-size: 14px; color: #e0e0e0; text-align: left; line-height: 1.6; padding: 5px; }
-        .info-perfil b { color: #00d9ff; }
-
-        .gallery-container { display: none; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
-        .gallery-item { width: 100%; aspect-ratio: 1/1; border-radius: 10px; background-size: cover; background-position: center; border: 2px solid rgba(0, 217, 255, 0.3); cursor: pointer; transition: 0.3s; }
-
-        .zoom-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); justify-content: center; align-items: center; z-index: 5000; backdrop-filter: blur(10px); }
-        .zoom-overlay img { max-width: 90%; max-height: 90%; border-radius: 10px; border: 3px solid #00d9ff; }
-
-        .friend-item, .publicacao { cursor: pointer; transition: 0.2s; }
-        .friend-item:hover, .publicacao:hover { background: rgba(0, 217, 255, 0.1) !important; }
-
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 6000; }
-        .modal-content { background: #0a0a0a; padding: 25px; border-radius: 15px; border: 1px solid #00d9ff; width: 320px; text-align: center; }
-        input, textarea { width: 100%; padding: 10px; margin-bottom: 15px; background: #000; border: 1px solid #333; color: white; border-radius: 5px; outline: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XatBook - Gabriel</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root{--bg:#0a0a0a;--blue:#0088ff;--cyan:#00d9ff;--panel:rgba(12,15,19,.88);--line:rgba(0,217,255,.2);--muted:#aab3bd}
+*{box-sizing:border-box;user-select:none;-webkit-user-drag:none}
+body{margin:0;background:var(--bg);color:#f5f7fa;font-family:Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.bg-glow{position:fixed;inset:0;background:url('https://i.imgur.com/4kRbv63.gif') center/cover no-repeat;opacity:.48;z-index:-2}
+.bg-shade{position:fixed;inset:0;background:linear-gradient(120deg,rgba(0,0,0,.72),rgba(0,0,0,.58));z-index:-1}
+.topbar{height:64px;position:sticky;top:0;z-index:1000;background:rgba(5,8,12,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(22px,calc((100vw - 1250px)/2));gap:24px;box-shadow:0 5px 25px #0008}
+.logo{font-size:25px;font-weight:900;letter-spacing:.5px;color:var(--blue);text-shadow:0 0 15px #0088ff88;white-space:nowrap}
+.search{flex:1;max-width:430px;position:relative}.search i{position:absolute;left:14px;top:12px;color:var(--cyan)}
+.search input{margin:0;border-radius:25px;padding:11px 15px 11px 40px;background:#111820;border:1px solid #183344}
+.top-actions{margin-left:auto;display:flex;gap:10px}.top-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#111b25;border:1px solid var(--line);color:var(--cyan)}
+.page{max-width:1250px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:265px minmax(0,1fr) 260px;gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 35px #0008;backdrop-filter:blur(14px);overflow:hidden}
+.left-col,.right-col{position:sticky;top:84px}
+.profile-card{padding:0 0 18px;text-align:center}
+.cover-mini{height:90px;background:linear-gradient(120deg,#001b35,#005b9d,#00a7c9);position:relative;overflow:hidden}
+.cover-mini:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#00d9ff88,transparent 40%)}
+.avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;border:4px solid #06131c;margin-top:-57px;position:relative;z-index:1;box-shadow:0 0 0 2px var(--cyan),0 0 20px #00d9ff55;cursor:pointer}
+.profile-card h2{font-size:19px;margin:10px 0 3px}.subtle{color:var(--muted);font-size:12px}
+.profile-stats{display:flex;justify-content:space-around;margin:16px 12px 0;padding-top:13px;border-top:1px solid var(--line)}
+.profile-stats strong{display:block;color:var(--cyan);font-size:16px}.profile-stats span{font-size:11px;color:var(--muted)}
+.menu{padding:12px}.menu button,.menu a{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;margin:4px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:#eaf5ff;text-decoration:none;font-size:14px;text-align:left;cursor:pointer;transition:.2s}
+.menu button i,.menu a i{width:19px;text-align:center;color:var(--cyan)}
+.menu button:hover,.menu a:hover,.menu button.active{background:rgba(0,136,255,.15);border-color:var(--line)}
+.submenu{display:none;margin:4px 0 8px 30px;padding:9px;background:#050a10;border:1px solid var(--line);border-radius:10px}
+.info-perfil{font-size:13px;line-height:1.9;color:#dce6ef}.info-perfil b{color:var(--cyan)}
+.btn{border:1px solid rgba(0,217,255,.35);background:rgba(255,255,255,.045);color:#fff;padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:650;transition:.2s}
+.btn:hover{background:var(--cyan);color:#061018;box-shadow:0 0 14px #00d9ff55}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.danger{background:#c62828;border-color:#c62828}
+.content{min-width:0}
+.welcome{padding:21px 23px;margin-bottom:17px;background:linear-gradient(115deg,rgba(0,28,52,.94),rgba(0,0,0,.78));position:relative}
+.welcome h1{margin:0 0 5px;font-size:22px}.welcome p{margin:0;color:#b8c9d8;font-size:13px}
+.welcome-mark{position:absolute;right:22px;top:20px;color:#00d9ff44;font-size:42px}
+.composer{padding:17px;margin-bottom:17px}
+.composer-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}.composer-head img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid var(--cyan)}
+.composer-head strong{font-size:14px}.composer-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+input,textarea{width:100%;padding:12px 13px;margin:0 0 11px;background:#05090e;border:1px solid #20313e;color:white;border-radius:9px;outline:none;font:inherit}
+input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00d9ff18}
+textarea{resize:vertical;min-height:82px}
+.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.composer-hint{font-size:12px;color:var(--muted)}
+.feed-title{font-size:16px;margin:19px 3px 12px;display:flex;align-items:center;gap:9px}.feed-title i{color:var(--cyan)}
+.post{padding:17px;margin-bottom:13px;overflow-wrap:anywhere}.post-head{display:flex;align-items:center;gap:10px}.post-avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#005caa,#00d9ff);display:grid;place-items:center;color:white}
+.post-meta{flex:1}.post-meta strong{font-size:14px;color:var(--cyan)}.post-meta small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.post-text{white-space:pre-wrap;line-height:1.6;font-size:14px;margin:15px 0 12px;color:#e8edf2}
+.post-actions{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:flex-end}
+.post-delete{border:0;background:transparent;color:#ff7272;cursor:pointer;font-size:12px;padding:6px 9px;border-radius:7px}.post-delete:hover{background:#ff32321a}
+.gallery{display:none;padding:16px;margin-bottom:17px}.gallery h3{margin:0 0 13px;font-size:15px}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.gallery-item{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;transition:.25s}.gallery-item:hover{transform:scale(1.03);box-shadow:0 0 15px #00d9ff55}
+.right-box{padding:16px;margin-bottom:15px}.right-box h3{margin:0 0 13px;font-size:15px;display:flex;align-items:center;gap:8px}.right-box h3 i{color:var(--cyan)}
+.friend-item{display:flex;align-items:center;gap:9px;padding:9px 7px;border-radius:8px;cursor:pointer;font-size:13px}.friend-item:hover{background:#00d9ff12}.friend-dot{width:9px;height:9px;background:#18d879;border-radius:50%;box-shadow:0 0 8px #18d879}
+.friend-name{flex:1;overflow-wrap:anywhere}.friend-remove{color:#ff7777;font-size:11px;opacity:.75}
+.community-link{display:block;padding:9px;color:#dce8f2;text-decoration:none;border-radius:8px;font-size:13px}.community-link i{color:var(--cyan);margin-right:8px}.community-link:hover{background:#00d9ff12}
+#playerBox{display:none;padding:13px;margin-top:9px;background:#050a10;border:1px solid var(--line);border-radius:11px}
+.track-info{font-size:12px;color:var(--cyan);text-align:center;margin-bottom:12px;font-weight:bold;min-height:18px}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:25px}.player-controls i,.vol-controls i{cursor:pointer;color:#dceeff}.player-controls .play{font-size:21px;color:var(--cyan)}
+.progress-container{height:5px;background:#26313b;border-radius:5px;margin:13px 0;cursor:pointer}.progress-bar{height:100%;width:0;background:var(--cyan);border-radius:5px;box-shadow:0 0 8px var(--cyan)}
+.vol-controls{display:flex;justify-content:center;align-items:center;gap:15px;color:#9baab7;font-size:11px}
+.overlay{display:none;position:fixed;inset:0;background:#000e;z-index:3000;justify-content:center;align-items:center;padding:20px;backdrop-filter:blur(8px)}
+.overlay img{max-width:92vw;max-height:90vh;border:2px solid var(--cyan);border-radius:12px;box-shadow:0 0 30px #00d9ff55}
+.modal{background:#090e14;border:1px solid var(--cyan);border-radius:15px;padding:23px;width:min(350px,92vw);text-align:center;box-shadow:0 15px 50px #000}
+.modal h3{margin:0 0 17px;color:var(--cyan)}.modal .btn{width:100%;margin-top:7px}
+.alert{position:fixed;left:50%;bottom:-100px;transform:translateX(-50%);z-index:5000;padding:13px 25px;border-radius:30px;background:#007bdc;color:#fff;border:1px solid var(--cyan);font-weight:bold;transition:.4s;box-shadow:0 5px 25px #0009;white-space:nowrap}
+#error-alert{background:#b92323;border-color:#ff5555}
+.footer{text-align:center;color:#8d9ba8;font-size:11px;padding:20px 0 5px}
+@media(max-width:1000px){.page{grid-template-columns:230px minmax(0,1fr)}.right-col{position:static;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}.right-col .right-box{margin:0}}
+@media(max-width:680px){.topbar{height:58px;padding:0 13px;gap:12px}.logo{font-size:21px}.search{max-width:none}.top-actions{display:none}.page{display:flex;flex-direction:column;margin:15px auto;padding:0 11px;gap:13px}.left-col,.content,.right-col{width:100%;position:static}.profile-card{display:none}.left-col{order:0}.menu{display:flex;flex-wrap:wrap;gap:5px;padding:9px}.menu button,.menu a{width:auto;flex:1 1 42%;justify-content:center;padding:10px 7px;font-size:12px;margin:0}.submenu{width:100%;margin:0}.content{order:1}.right-col{order:2;display:flex;flex-direction:column}.right-col .right-box{margin:0}.welcome{padding:18px}.welcome h1{font-size:19px}.welcome-mark{font-size:30px;right:15px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.composer-bottom{align-items:flex-start;flex-direction:column}.composer-bottom .btn{width:100%}}
+</style>
 </head>
-<body oncontextmenu="triggerAlert(); return false;">
+<body oncontextmenu="triggerAlert();return false;">
+<div class="bg-glow"></div><div class="bg-shade"></div>
+<header class="topbar">
+  <div class="logo">XatBook</div>
+  <div class="search"><i class="fas fa-search"></i><input aria-label="Pesquisar" placeholder="Pesquisar no XatBook" onkeydown="if(event.key==='Enter')triggerAlert()"></div>
+  <div class="top-actions"><div class="top-icon"><i class="fas fa-house"></i></div><div class="top-icon"><i class="fas fa-user-group"></i></div><div class="top-icon"><i class="fas fa-bell"></i></div></div>
+</header>
 
-    <div class="bg-glow"></div>
-    <div class="brand-footer">XatBook</div>
-    <div id="security-alert">Copyright - Acesso Proibido</div>
-    <div id="error-alert">Senha Incorreta!</div>
+<div id="security-alert" class="alert">Copyright - Acesso Proibido</div>
+<div id="error-alert" class="alert">Senha incorreta!</div>
+<div id="zoomOverlay" class="overlay" onclick="this.style.display='none'"><img id="imgZoomed" src="" alt="Foto ampliada"></div>
 
-    <div id="zoomOverlay" class="zoom-overlay" onclick="this.style.display='none'">
-        <img id="imgZoomed" src="">
-    </div>
+<div id="modalRemover" class="overlay">
+  <div class="modal"><h3 style="color:#ff5555">Excluir item?</h3><input type="password" id="senhaAdmDel" placeholder="Senha ADM"><button class="btn danger" id="btnConfirmarRemover">Confirmar exclusão</button><button class="btn" onclick="fecharModal('modalRemover')">Cancelar</button></div>
+</div>
+<div id="modalAmigo" class="overlay">
+  <div class="modal"><h3>Novo amigo</h3><input type="text" id="nomeAmigoInput" placeholder="Nome do amigo"><input type="password" id="senhaAdmAdd" placeholder="Senha ADM"><button class="btn primary" onclick="confirmarAdicionarAmigo()">Adicionar</button><button class="btn" onclick="fecharModal('modalAmigo')">Cancelar</button></div>
+</div>
 
-    <div id="modalRemover" class="modal-overlay">
-        <div class="modal-content">
-            <h3 style="color: #ff3232;">Excluir Item?</h3>
-            <input type="password" id="senhaAdmDel" placeholder="Senha ADM">
-            <button class="btn danger" id="btnConfirmarRemover">Confirmar</button>
-            <button class="btn" onclick="fecharModal('modalRemover')">Cancelar</button>
-        </div>
-    </div>
+<main class="page">
+  <aside class="left-col">
+    <section class="panel profile-card">
+      <div class="cover-mini"></div>
+      <img src="https://i.imgur.com/Z8OtVir.jpeg" class="avatar" onclick="openZoomManual(this.src)" alt="Foto do perfil">
+      <h2>Name</h2><div class="subtle">ID: TommySheLby (1533393338)</div>
+      <div class="profile-stats"><div><strong id="postCount">0</strong><span>Publicações</span></div><div><strong id="friendCount">0</strong><span>Amigos</span></div></div>
+    </section>
+    <section class="panel menu">
+      <button class="active" onclick="voltarInicio()"><i class="fas fa-house"></i> Início</button>
+      <button onclick="togglePerfil()"><i class="fas fa-user"></i> Perfil</button>
+      <div id="menuPerfil" class="submenu"><div class="info-perfil"><b>Idade:</b> 20<br><b>Signo:</b> Peixes<br><b>País:</b> Brasil<br><b>Idioma:</b> Português - Espanhol</div></div>
+      <button onclick="abrirModal('modalAmigo')"><i class="fas fa-user-plus"></i> Adicionar amigo</button>
+      <button onclick="toggleListaAmigos()"><i class="fas fa-users"></i> Amigos</button>
+      <div id="menuAmigos" class="submenu"><div id="listaAmigos">Conectando...</div></div>
+      <button onclick="toggleGallery()"><i class="fas fa-images"></i> Minhas fotos</button>
+      <button onclick="toggleComunidade()"><i class="fas fa-comments"></i> Comunidades xat</button>
+      <div id="menuComunidade" class="submenu">
+        <a class="community-link" href="https://xat.com/trade" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i>Xat Trade</a>
+        <a class="community-link" href="https://xat.com/Ayuda" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i>Xat Ayuda</a>
+      </div>
+      <button onclick="togglePlayer()"><i class="fas fa-music"></i> Player de música</button>
+      <div id="playerBox" style="width:100%">
+        <div class="track-info" id="trackName">Preparando player...</div>
+        <div class="player-controls"><i class="fas fa-backward" onclick="prevTrack()"></i><i class="fas fa-play play" id="playIcon" onclick="playPause()"></i><i class="fas fa-forward" onclick="nextTrack()"></i></div>
+        <div class="progress-container" onclick="seek(event)"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="vol-controls"><i class="fas fa-volume-down" onclick="changeVolume(-.1)"></i><span>VOLUME</span><i class="fas fa-volume-up" onclick="changeVolume(.1)"></i></div>
+      </div>
+    </section>
+  </aside>
 
-    <div id="modalAmigo" class="modal-overlay">
-        <div class="modal-content">
-            <h3 style="color: #00d9ff;">Novo Amigo (ADM)</h3>
-            <input type="text" id="nomeAmigoInput" placeholder="Nome do Amigo">
-            <input type="password" id="senhaAdmAdd" placeholder="Senha ADM">
-            <button class="btn primary" onclick="confirmarAdicionarAmigo()">Salvar</button>
-            <button class="btn" onclick="fecharModal('modalAmigo')">Sair</button>
-        </div>
-    </div>
+  <section class="content">
+    <div class="panel welcome"><h1>Bem-vindo ao XatBook</h1><p>Seu espaço para compartilhar recados e momentos.</p><i class="fas fa-bolt welcome-mark"></i></div>
+    <section id="galeriaDireita" class="panel gallery">
+      <h3><i class="fas fa-images" style="color:var(--cyan)"></i> Minhas fotos</h3>
+      <div class="gallery-grid">
+        <img class="gallery-item" src="https://i.imgur.com/MXo7l6I.jpeg" onclick="openZoomManual(this.src)" alt="Foto da galeria">
+        <img class="gallery-item" src="https://i.imgur.com/BGULIuI.jpeg" onclick="openZoomManual(this.src)" alt="Foto da galeria">
+        <img class="gallery-item" src="https://i.imgur.com/aeyBhFj.jpeg" onclick="openZoomManual(this.src)" alt="Foto da galeria">
+        <img class="gallery-item" src="https://i.imgur.com/BGULIuI.jpeg" onclick="openZoomManual(this.src)" alt="Foto da galeria">
+      </div>
+    </section>
+    <section class="panel composer">
+      <div class="composer-head"><img src="https://i.imgur.com/Z8OtVir.jpeg" alt="Avatar"><div><strong>Compartilhe uma novidade</strong><small>Publique um recado no mural público</small></div></div>
+      <input type="text" id="nomeUsuario" placeholder="Como deseja aparecer? Seu nome">
+      <textarea id="textoPost" rows="3" placeholder="No que você está pensando?"></textarea>
+      <div class="composer-bottom"><span class="composer-hint"><i class="fas fa-globe-americas" style="color:var(--cyan)"></i> Publicação pública</span><button class="btn primary" onclick="publicar()"><i class="fas fa-paper-plane"></i> Publicar</button></div>
+    </section>
+    <h3 class="feed-title"><i class="fas fa-stream"></i> Mural público</h3>
+    <div id="feed"><div class="panel post subtle">Carregando publicações...</div></div>
+    <div class="footer">XatBook • Conecte-se e compartilhe</div>
+  </section>
 
-    <div class="main-container">
-        <div class="profile-sidebar">
-            <div class="box" style="text-align: center;">
-                <img src="https://i.imgur.com/Z8OtVir.jpeg" class="gallery-item" style="width:150px; height:150px; border-radius:50%; border:4px solid #00d9ff;" onclick="openZoomManual(this.src)">
-                <p style="font-weight: bold; font-size: 20px; margin: 10px 0 0;">Name</p>
-                <div style="color:#aaa; font-size:14px;">ID:TommySheLby (1533393338)</div>
-            </div>
-            
-            <div class="box">
-                <button class="btn" onclick="voltarInicio()">Início</button>
-                <button class="btn" onclick="togglePerfil()">Perfil</button>
-                <div id="menuPerfil" class="submenu">
-                    <div class="info-perfil">
-                        <b>Idade:</b> 20<br>
-                        <b>Signo:</b> Peixes<br>
-                        <b>País:</b> Brasil<br>
-                        <b>Idioma:</b> Português - Espanhol
-                    </div>
-                </div>
-                
-                <button class="btn primary" onclick="abrirModal('modalAmigo')">Adicionar Amigo</button>
-                
-                <button class="btn" onclick="toggleListaAmigos()">Amigos</button>
-                <div id="menuAmigos" class="submenu">
-                    <div id="listaAmigos">Conectando...</div>
-                </div>
+  <aside class="right-col">
+    <section class="panel right-box"><h3><i class="fas fa-user-friends"></i> Amigos</h3><div id="listaAmigosDireita" class="subtle">Carregando amigos...</div></section>
+    <section class="panel right-box"><h3><i class="fas fa-globe"></i> Comunidades</h3><a class="community-link" href="https://xat.com/trade" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Xat Trade</a><a class="community-link" href="https://xat.com/Ayuda" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Xat Ayuda</a></section>
+  </aside>
+</main>
 
-                <button class="btn" onclick="toggleGallery()">Minhas Fotos</button>
-                <button class="btn" onclick="toggleComunidade()">Comunidades xat</button>
-                <div id="menuComunidade" class="submenu">
-                    <a href="https://xat.com/trade" target="_blank" class="btn btn-sub">Xat Trade</a>
-                    <a href="https://xat.com/Ayuda" target="_blank" class="btn btn-sub">Xat Ayuda</a>
-                </div>
-                
-                <button class="btn primary" onclick="togglePlayer()"><i class="fas fa-music"></i> Player</button>
-                <div id="playerBox">
-                    <div class="track-info" id="trackName">Parado</div>
-                    <div class="player-controls">
-                        <i class="fas fa-backward" onclick="prevTrack()" style="cursor:pointer"></i>
-                        <i class="fas fa-play" id="playIcon" onclick="playPause()" style="cursor:pointer; color:#00d9ff; font-size:20px;"></i>
-                        <i class="fas fa-forward" onclick="nextTrack()" style="cursor:pointer"></i>
-                    </div>
-                    <div class="progress-container" onclick="seek(event)">
-                        <div class="progress-bar" id="progressBar"></div>
-                    </div>
-                    <div class="vol-controls">
-                        <i class="fas fa-volume-down" onclick="changeVolume(-0.1)" style="cursor:pointer"></i>
-                        <span>VOLUME</span>
-                        <i class="fas fa-volume-up" onclick="changeVolume(0.1)" style="cursor:pointer"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyAPzQGTRTaUv9mUFvyCw96F4bULF0zOEig",
+ authDomain:"xatbook.firebaseapp.com",
+ databaseURL:"https://xatbook-default-rtdb.firebaseio.com",
+ projectId:"xatbook",
+ storageBucket:"xatbook.firebasestorage.app",
+ appId:"1:798387721124:web:0f6d0302863f225bc8a731"
+};
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const db=firebase.database();
+const SENHA_ADM="1009";
+let idRemover="",tipoRemover="";
+function triggerAlert(){const el=document.getElementById("security-alert");el.style.bottom="25px";setTimeout(()=>el.style.bottom="-100px",2100)}
+function triggerErrorAlert(){const el=document.getElementById("error-alert");el.style.bottom="25px";setTimeout(()=>el.style.bottom="-100px",2100)}
+document.addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ if((e.ctrlKey&&(k==="u"||k==="s"||k==="i"||k==="j"))||e.key==="F12"){e.preventDefault();triggerAlert()}
+});
+function abrirModal(id){document.getElementById(id).style.display="flex"}
+function fecharModal(id){document.getElementById(id).style.display="none"}
+function toggle(id,display="flex"){const el=document.getElementById(id);el.style.display=el.style.display===display?"none":display}
+function toggleGallery(){toggle("galeriaDireita","block")}
+function toggleComunidade(){toggle("menuComunidade")}
+function togglePerfil(){toggle("menuPerfil")}
+function toggleListaAmigos(){toggle("menuAmigos")}
+function togglePlayer(){const p=document.getElementById("playerBox");p.style.display=p.style.display==="block"?"none":"block";if(!audio.src)loadS(0)}
+function voltarInicio(){document.getElementById("galeriaDireita").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
+function openZoomManual(url){document.getElementById("imgZoomed").src=url;document.getElementById("zoomOverlay").style.display="flex"}
+function prepararExclusao(id,tipo){idRemover=id;tipoRemover=tipo;document.getElementById("senhaAdmDel").value="";abrirModal("modalRemover")}
+document.getElementById("btnConfirmarRemover").onclick=()=>{
+ if(document.getElementById("senhaAdmDel").value===SENHA_ADM){
+   db.ref(tipoRemover+"/"+idRemover).remove().then(()=>fecharModal("modalRemover")).catch(()=>triggerErrorAlert());
+ }else triggerErrorAlert();
+};
+function publicar(){
+ const nome=document.getElementById("nomeUsuario").value.trim();
+ const texto=document.getElementById("textoPost").value.trim();
+ if(!nome||!texto){alert("Preencha seu nome e o recado antes de publicar.");return}
+ db.ref("posts").push({nome,texto,criadoEm:Date.now()}).then(()=>{
+  document.getElementById("textoPost").value="";
+ }).catch(()=>alert("Não foi possível publicar. Verifique sua conexão."));
+}
+function confirmarAdicionarAmigo(){
+ const nome=document.getElementById("nomeAmigoInput").value.trim();
+ if(!nome){alert("Digite o nome do amigo.");return}
+ if(document.getElementById("senhaAdmAdd").value===SENHA_ADM){
+  db.ref("amigos").push(nome).then(()=>{fecharModal("modalAmigo");document.getElementById("nomeAmigoInput").value="";document.getElementById("senhaAdmAdd").value=""}).catch(()=>alert("Não foi possível adicionar."));
+ }else triggerErrorAlert();
+}
+db.ref("amigos").on("value",snap=>{
+ const left=document.getElementById("listaAmigos"),right=document.getElementById("listaAmigosDireita");
+ left.textContent="";right.textContent="";let count=0;
+ snap.forEach(item=>{
+  count++;
+  const row=document.createElement("div");row.className="friend-item";
+  const dot=document.createElement("span");dot.className="friend-dot";
+  const name=document.createElement("span");name.className="friend-name";name.textContent=item.val();
+  const del=document.createElement("span");del.className="friend-remove";del.innerHTML='<i class="fas fa-trash"></i>';
+  row.append(dot,name,del);row.onclick=()=>prepararExclusao(item.key,"amigos");left.appendChild(row);
+  const compact=document.createElement("div");compact.className="friend-item";
+  const d2=document.createElement("span");d2.className="friend-dot";
+  const n2=document.createElement("span");n2.className="friend-name";n2.textContent=item.val();
+  compact.append(d2,n2);right.appendChild(compact);
+ });
+ if(!count){left.textContent="Nenhum amigo adicionado.";right.textContent="Sua lista está vazia."}
+ document.getElementById("friendCount").textContent=count;
+},()=>{document.getElementById("listaAmigos").textContent="Não foi possível carregar."});
+db.ref("posts").on("value",snap=>{
+ const feed=document.getElementById("feed");feed.textContent="";let count=0;
+ const posts=[];snap.forEach(item=>posts.push({key:item.key,data:item.val()}));
+ posts.reverse().forEach(({key,data})=>{
+  count++;const card=document.createElement("article");card.className="panel post";
+  const head=document.createElement("div");head.className="post-head";
+  const avatar=document.createElement("div");avatar.className="post-avatar";avatar.innerHTML='<i class="fas fa-user"></i>';
+  const meta=document.createElement("div");meta.className="post-meta";
+  const author=document.createElement("strong");author.textContent=data.nome||"Usuário";
+  const date=document.createElement("small");date.textContent=data.criadoEm?new Date(data.criadoEm).toLocaleString("pt-BR"):"Mural público";
+  meta.append(author,date);head.append(avatar,meta);
+  const body=document.createElement("div");body.className="post-text";body.textContent=data.texto||"";
+  const actions=document.createElement("div");actions.className="post-actions";
+  const del=document.createElement("button");del.className="post-delete";del.innerHTML='<i class="fas fa-trash-alt"></i> Excluir';
+  del.onclick=()=>prepararExclusao(key,"posts");actions.appendChild(del);
+  card.append(head,body,actions);feed.appendChild(card);
+ });
+ if(!count){const empty=document.createElement("div");empty.className="panel post subtle";empty.textContent="Ainda não há publicações. Seja o primeiro a deixar um recado!";feed.appendChild(empty)}
+ document.getElementById("postCount").textContent=count;
+},()=>{document.getElementById("feed").textContent="Não foi possível carregar as publicações."});
 
-        <div class="main-content">
-            <div id="galeriaDireita" class="box gallery-container">
-                <div class="gallery-item" style="background-image: url('https://i.imgur.com/MXo7l6I.jpeg');" onclick="openZoom(this)"></div>
-                <div class="gallery-item" style="background-image: url('https://i.imgur.com/BGULIuI.jpeg');" onclick="openZoom(this)"></div>
-                <div class="gallery-item" style="background-image: url('https://i.imgur.com/aeyBhFj.jpeg');" onclick="openZoom(this)"></div>
-                <div class="gallery-item" style="background-image: url('https://i.imgur.com/BGULIuI.jpeg');" onclick="openZoom(this)"></div>
-            </div>
-
-            <div class="box">
-                <p style="font-weight: bold; margin-top: 0;">Mural Público</p>
-                <input type="text" id="nomeUsuario" placeholder="Seu Nome">
-                <textarea id="textoPost" rows="3" placeholder="Recado..."></textarea>
-                <button class="btn primary" onclick="publicar()">Publicar</button>
-            </div>
-            <div id="feed"></div>
-        </div>
-    </div>
-
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyAPzQGTRTaUv9mUFvyCw96F4bULF0zOEig",
-            authDomain: "xatbook.firebaseapp.com",
-            databaseURL: "https://xatbook-default-rtdb.firebaseio.com",
-            projectId: "xatbook",
-            storageBucket: "xatbook.firebasestorage.app",
-            appId: "1:798387721124:web:0f6d0302863f225bc8a731"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-        const SENHA_ADM = "1009";
-        let idRemover = "", tipoRemover = "";
-
-        function triggerAlert() {
-            const alert = document.getElementById('security-alert');
-            alert.style.bottom = '30px';
-            setTimeout(() => { alert.style.bottom = '-100px'; }, 2000);
-        }
-
-        function triggerErrorAlert() {
-            const alert = document.getElementById('error-alert');
-            alert.style.bottom = '30px';
-            setTimeout(() => { alert.style.bottom = '-100px'; }, 2000);
-        }
-
-        document.addEventListener('keydown', e => { if((e.ctrlKey && (e.key==='u'||e.key==='s'||e.key==='i')) || e.keyCode===123) { e.preventDefault(); triggerAlert(); } });
-
-        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; }
-        function fecharModal(id) { document.getElementById(id).style.display = 'none'; }
-        function toggleGallery() { const g = document.getElementById('galeriaDireita'); g.style.display = (g.style.display==='grid'?'none':'grid'); }
-        function toggleComunidade() { const m = document.getElementById('menuComunidade'); m.style.display = (m.style.display==='flex'?'none':'flex'); }
-        function togglePerfil() { const p = document.getElementById('menuPerfil'); p.style.display = (p.style.display==='flex'?'none':'flex'); }
-        function toggleListaAmigos() { const l = document.getElementById('menuAmigos'); l.style.display = (l.style.display==='flex'?'none':'flex'); }
-        function voltarInicio() { document.getElementById('galeriaDireita').style.display='none'; window.scrollTo(0,0); }
-        function openZoom(el) { document.getElementById('imgZoomed').src = el.style.backgroundImage.slice(5, -2); document.getElementById('zoomOverlay').style.display = 'flex'; }
-        function openZoomManual(url) { document.getElementById('imgZoomed').src = url; document.getElementById('zoomOverlay').style.display = 'flex'; }
-
-        function prepararExclusao(id, tipo) { idRemover = id; tipoRemover = tipo; abrirModal('modalRemover'); }
-        document.getElementById('btnConfirmarRemover').onclick = function() {
-            if(document.getElementById('senhaAdmDel').value === SENHA_ADM) {
-                db.ref(tipoRemover + '/' + idRemover).remove();
-                fecharModal('modalRemover');
-                document.getElementById('senhaAdmDel').value = "";
-            } else { triggerErrorAlert(); }
-        };
-
-        function publicar() {
-            const n = document.getElementById('nomeUsuario').value;
-            const t = document.getElementById('textoPost').value;
-            if(n && t) db.ref('posts').push({ nome: n, texto: t });
-        }
-        function confirmarAdicionarAmigo() {
-            const n = document.getElementById('nomeAmigoInput').value;
-            if(document.getElementById('senhaAdmAdd').value === SENHA_ADM) {
-                db.ref('amigos').push(n);
-                fecharModal('modalAmigo');
-            } else { triggerErrorAlert(); }
-        }
-
-        db.ref('amigos').on('value', snap => {
-            const l = document.getElementById('listaAmigos'); l.innerHTML = "";
-            snap.forEach(item => {
-                const d = document.createElement('div');
-                d.className = 'friend-item';
-                d.style = "background:rgba(255,255,255,0.05); padding:10px; margin-bottom:5px; border-left:3px solid #00d9ff; border-radius:4px; font-size:13px;";
-                d.innerText = item.val();
-                d.onclick = () => prepararExclusao(item.key, 'amigos');
-                l.appendChild(d);
-            });
-        });
-
-        db.ref('posts').on('value', snap => {
-            const f = document.getElementById('feed'); f.innerHTML = "";
-            snap.forEach(item => {
-                const p = item.val();
-                const d = document.createElement('div');
-                d.className = 'box publicacao';
-                d.innerHTML = `<b style="color:#00d9ff">${p.nome}</b>:<br>${p.texto}`;
-                d.onclick = () => prepararExclusao(item.key, 'posts');
-                f.prepend(d);
-            });
-        });
-
-        const playlist = [
-            { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
-            { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },
-            { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
-            { name: "The Sound of Silence", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
-            { name: "Voyage Voyage", url: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
-        ];
-        let sIdx = 0; let audio = new Audio();
-        function loadS(i) { audio.src = playlist[i].url; document.getElementById('trackName').innerText = playlist[i].name; }
-        function playPause() { if(audio.paused){ audio.play(); document.getElementById('playIcon').className="fas fa-pause";} else {audio.pause(); document.getElementById('playIcon').className="fas fa-play";}}
-        function nextTrack() { sIdx=(sIdx+1)%playlist.length; loadS(sIdx); audio.play(); document.getElementById('playIcon').className="fas fa-pause"; }
-        function prevTrack() { sIdx=(sIdx-1+playlist.length)%playlist.length; loadS(sIdx); audio.play(); document.getElementById('playIcon').className="fas fa-pause"; }
-        function togglePlayer() { const p = document.getElementById('playerBox'); p.style.display = p.style.display==='block'?'none':'block'; if(!audio.src) loadS(0); }
-        function changeVolume(v) { audio.volume = Math.min(Math.max(audio.volume + v, 0), 1); }
-        function seek(e) { audio.currentTime = (e.offsetX / e.currentTarget.clientWidth) * audio.duration; }
-        audio.ontimeupdate = () => { document.getElementById('progressBar').style.width = (audio.currentTime/audio.duration)*100+"%"; };
-        audio.onended = nextTrack;
-    </script>
+const playlist=[
+{name:"Abraham-Mateo - BAI LALA",url:"https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1"},
+{name:"Alex Warren - Ordinary",url:"https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1"},
+{name:"Eminem - You dont know",url:"https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1"},
+{name:"The Sound of Silence",url:"https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1"},
+{name:"Voyage Voyage",url:"https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1"}
+];
+let sIdx=0;const audio=new Audio();audio.volume=.7;
+function loadS(i){sIdx=i;audio.src=playlist[i].url;document.getElementById("trackName").textContent=playlist[i].name;document.getElementById("progressBar").style.width="0%"}
+function setPlayIcon(playing){document.getElementById("playIcon").className=playing?"fas fa-pause play":"fas fa-play play"}
+async function playPause(){if(!audio.src)loadS(sIdx);if(audio.paused){try{await audio.play();setPlayIcon(true)}catch(e){setPlayIcon(false);alert("Não foi possível tocar esta música. Confira o link ou tente outra faixa.")}}else{audio.pause();setPlayIcon(false)}}
+async function nextTrack(){loadS((sIdx+1)%playlist.length);try{await audio.play();setPlayIcon(true)}catch(e){setPlayIcon(false)}}
+async function prevTrack(){loadS((sIdx-1+playlist.length)%playlist.length);try{await audio.play();setPlayIcon(true)}catch(e){setPlayIcon(false)}}
+function changeVolume(v){audio.volume=Math.min(1,Math.max(0,audio.volume+v))}
+function seek(e){if(!Number.isFinite(audio.duration))return;const rect=e.currentTarget.getBoundingClientRect();audio.currentTime=((e.clientX-rect.left)/rect.width)*audio.duration}
+audio.ontimeupdate=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)document.getElementById("progressBar").style.width=(audio.currentTime/audio.duration*100)+"%"}
+audio.onended=nextTrack;audio.onpause=()=>setPlayIcon(false);audio.onplay=()=>setPlayIcon(true);
+</script>
 </body>
 </html>
